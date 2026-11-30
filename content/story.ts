@@ -459,7 +459,7 @@ export const storyContent = {
             ta: "களப்பணியில் கழக முன்னோடிகளுடன் தோழமை",
             en: "Grassroots unity with movement elders & cadres",
           },
-          objectPosition: "object-top",
+          objectPosition: "object-[center_35%]",
         },
         {
           src: "/story/cadres-whistle-stage.jpg",

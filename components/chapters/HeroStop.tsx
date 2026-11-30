@@ -204,10 +204,10 @@ export function HeroStop() {
                   : 'The hand that drove the city bus now labours for the people. An ordinary working man who became a leader without ever leaving the people.'}
               </p>
 
-              {/* Small "Scroll for more" Button at the bottom (TVK Maroon and Gold) */}
+              {/* Desktop "Scroll for more" Button (TVK Maroon and Gold - in left block on desktop) */}
               <button
                 onClick={() => jumpToStop(1)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+                className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer"
                 aria-label="Scroll for more"
               >
                 <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
@@ -216,23 +216,33 @@ export function HeroStop() {
             </div>
 
             {/* B. Right Block: Frameless Transparent Portrait of Thaniga (Seamlessly blends into background) */}
-            <div className="w-full md:w-5/12 flex justify-center items-end relative mt-1 sm:mt-2 md:mt-0">
+            <div className="w-full md:w-5/12 flex flex-col justify-center items-center md:items-end relative mt-1 sm:mt-2 md:mt-0">
               {/* Soft warm TVK Gold ambient radial glow behind the silhouette */}
               <div 
                 className="absolute inset-0 bg-radial from-turmeric/25 via-terracotta/10 to-transparent blur-2xl rounded-full pointer-events-none scale-95" 
                 aria-hidden="true" 
               />
               
-              <div className="relative w-[170px] sm:w-[210px] md:w-[260px] lg:w-[300px] aspect-[462/460] transition-transform duration-300 hover:scale-[1.02]">
+              <div className="relative w-[195px] sm:w-[235px] md:w-[280px] lg:w-[325px] aspect-[462/460] transition-transform duration-300 hover:scale-[1.02]">
                 <Image
                   src="/hero-thaniga.png"
                   alt="MTC N. Thaniga - Chennai North West District Secretary, TVK"
                   fill
                   priority
-                  sizes="(max-width: 640px) 170px, (max-width: 768px) 260px, 300px"
+                  sizes="(max-width: 640px) 195px, (max-width: 768px) 280px, 325px"
                   className="object-contain object-bottom drop-shadow-[0_10px_20px_rgba(128,0,0,0.15)]"
                 />
               </div>
+
+              {/* Mobile "Scroll for more" Button: Rendered directly BELOW the photo */}
+              <button
+                onClick={() => jumpToStop(1)}
+                className="md:hidden mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer z-10"
+                aria-label="Scroll for more"
+              >
+                <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
+                <span className="text-turmeric font-bold text-xs">↓</span>
+              </button>
             </div>
           </motion.div>
 
