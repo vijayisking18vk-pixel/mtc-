@@ -27,7 +27,7 @@ export function HeroStop() {
     offset: ['start start', 'end end'],
   });
 
-  // Buttery-smooth cinematic video scrubbing using continuous 60fps LERP interpolation
+  // Buttery-smooth cinematic video scrubbing using continuous 60fps LERP interpolation with iOS WebKit safeguards
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -41,6 +41,7 @@ export function HeroStop() {
 
     let rafId: number | null = null;
     let isRunning = true;
+    let lastSeekTime = 0;
 
     // Listen to scroll progress updates and update target seek time smoothly
     const unsubscribe = scrollYProgress.on('change', (latest) => {
@@ -50,19 +51,23 @@ export function HeroStop() {
       targetTimeRef.current = VIDEO_START_TIME + scrubRatio * (duration - VIDEO_START_TIME);
     });
 
-    // Continuous 60fps LERP smoothing loop for fluid, non-jerky video scrub
-    const smoothLoop = () => {
+    // Continuous LERP smoothing loop with iOS AVPlayer seek-lock prevention
+    const smoothLoop = (now: number) => {
       if (!isRunning) return;
 
-      if (video && video.readyState >= 2) {
-        const diff = targetTimeRef.current - currentTimeRef.current;
-        if (Math.abs(diff) > 0.003) {
-          currentTimeRef.current += diff * 0.16; // Smooth inertia interpolation
-          if (Math.abs(video.currentTime - currentTimeRef.current) > 0.015) {
-            try {
-              video.currentTime = currentTimeRef.current;
-            } catch {
-              // Ignore seek throttling
+      if (video && video.readyState >= 2 && !video.seeking) {
+        // Throttle seeks on touch / mobile devices to prevent AVPlayer decoder thrashing
+        if (now - lastSeekTime >= 30) {
+          const diff = targetTimeRef.current - currentTimeRef.current;
+          if (Math.abs(diff) > 0.003) {
+            currentTimeRef.current += diff * 0.18; // Smooth inertia interpolation
+            if (Math.abs(video.currentTime - currentTimeRef.current) > 0.015) {
+              try {
+                video.currentTime = currentTimeRef.current;
+                lastSeekTime = now;
+              } catch {
+                // Ignore seek throttling
+              }
             }
           }
         }
@@ -103,7 +108,7 @@ export function HeroStop() {
       aria-label="Introduction - MTC N. Thaniga"
     >
       {/* Pinned Viewport Container (Sticky until scroll animation completes and runway ends) */}
-      <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between items-center px-4 sm:px-6 pt-20 sm:pt-24 pb-12 sm:pb-14 bg-cream">
+      <div className="sticky top-0 w-full h-screen max-h-[100svh] overflow-hidden flex flex-col justify-between items-center px-4 sm:px-6 pt-16 sm:pt-20 pb-8 sm:pb-10 bg-cream">
         
         {/* Warm Ambient Radial Glow (Brand Guidelines Turmeric & Terracotta) */}
         <div
@@ -119,7 +124,7 @@ export function HeroStop() {
           {/* 1. CINEMATIC BUS ROUTE VIDEO WINDOW (Scroll-Driven, Pure Video with Vijay's photo placed small above the center star) */}
           <motion.div
             style={{ scale: videoScale, y: videoY }}
-            className="w-full max-w-3xl mx-auto flex justify-center transition-transform duration-100 ease-out shrink-0 relative"
+            className="w-full max-w-3xl mx-auto flex justify-center transition-transform duration-100 ease-out shrink-0 relative transform-gpu will-change-transform"
           >
             <div className="relative w-full h-36 sm:h-44 md:h-52 lg:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-turmeric bg-terracotta-dark shadow-2xl ring-2 ring-terracotta/40">
               <video
@@ -127,6 +132,7 @@ export function HeroStop() {
                 src="/hero-bus-route.mp4"
                 muted
                 playsInline
+                autoPlay={false}
                 preload="auto"
                 onLoadedMetadata={() => {
                   if (videoRef.current) {
@@ -160,39 +166,39 @@ export function HeroStop() {
               scale: contentScale,
               pointerEvents: contentPointerEvents,
             }}
-            className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-5 md:gap-10 mt-3 sm:mt-5"
+            className="w-full max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-6 md:gap-10 mt-2 sm:mt-4 transform-gpu will-change-transform"
           >
             {/* A. Left Block / Column: Leader Identity, Single Sub-line, Credentials & Link */}
             <div className="w-full md:w-7/12 flex flex-col items-center md:items-start text-center md:text-left">
               
               {/* Leader Name (Single Primary Name in Active Language - No Redundant Duplication) */}
-              <h1 className="mb-1 leading-tight">
+              <h1 className="mb-0.5 sm:mb-1 leading-tight">
                 {lang === 'ta' ? (
-                  <span className="font-displayTa text-3xl sm:text-4xl lg:text-5xl font-bold text-terracotta tracking-wide block">
+                  <span className="font-displayTa text-2xl sm:text-4xl lg:text-5xl font-bold text-terracotta tracking-wide block">
                     MTC N. தணிகா
                   </span>
                 ) : (
-                  <span className="font-displayEn text-3xl sm:text-4xl lg:text-5xl font-black text-terracotta tracking-tight block">
+                  <span className="font-displayEn text-2xl sm:text-4xl lg:text-5xl font-black text-terracotta tracking-tight block">
                     MTC N. THANIGA
                   </span>
                 )}
               </h1>
 
               {/* Sub-line (Clean single-language line, neat spacing) */}
-              <p className="font-displayTa text-sm sm:text-base text-terracotta font-bold mb-3">
+              <p className="font-displayTa text-xs sm:text-base text-terracotta font-bold mb-2 sm:mb-3">
                 {lang === 'ta' ? 'கொளத்தூரின் வழித்துணை' : 'Kolathur’s Fellow Traveller'}
               </p>
 
               {/* Credentials / Badges (Clean TVK Secretary Badge - TVK Maroon with TVK Gold Border) */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3.5">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta text-turmeric border-2 border-turmeric text-xs sm:text-sm font-mono font-bold shadow-md">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-2.5 sm:mb-3.5">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-terracotta text-turmeric border-2 border-turmeric text-xs sm:text-sm font-mono font-bold shadow-md">
                   <Shield className="w-3.5 h-3.5 text-turmeric shrink-0" />
                   <span>{lang === 'ta' ? 'த.வெ.க. மாவட்டச் செயலாளர்' : 'TVK District Secretary'}</span>
                 </div>
               </div>
 
               {/* Core Mission Statement (Concise, authentic, readable) */}
-              <p className="text-xs sm:text-sm text-teak/85 font-bodyTa leading-relaxed max-w-md mb-3.5 hidden md:block">
+              <p className="text-xs sm:text-sm text-teak/85 font-bodyTa leading-relaxed max-w-md mb-3 hidden md:block">
                 {lang === 'ta'
                   ? 'வண்டி ஓட்டிய கை, இப்போது மக்களுக்காக உழைக்கிறது. மக்களோடு மக்களாக வளர்ந்த எளிய உழைப்பாளி.'
                   : 'The hand that drove the city bus now labours for the people. An ordinary working man who became a leader without ever leaving the people.'}
@@ -201,7 +207,7 @@ export function HeroStop() {
               {/* Small "Scroll for more" Button at the bottom (TVK Maroon and Gold) */}
               <button
                 onClick={() => jumpToStop(1)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer"
                 aria-label="Scroll for more"
               >
                 <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
@@ -209,22 +215,22 @@ export function HeroStop() {
               </button>
             </div>
 
-            {/* B. Right Block: Chest-Cropped Portrait with Background (Preserves original background, framed in TVK Gold) */}
-            <div className="w-full md:w-5/12 flex justify-center items-center relative mt-2 md:mt-0">
-              {/* Soft warm TVK Gold ambient radial glow */}
+            {/* B. Right Block: Frameless Transparent Portrait of Thaniga (Seamlessly blends into background) */}
+            <div className="w-full md:w-5/12 flex justify-center items-end relative mt-1 sm:mt-2 md:mt-0">
+              {/* Soft warm TVK Gold ambient radial glow behind the silhouette */}
               <div 
-                className="absolute inset-0 bg-radial from-turmeric/35 via-terracotta/20 to-transparent blur-3xl rounded-full pointer-events-none scale-105" 
+                className="absolute inset-0 bg-radial from-turmeric/25 via-terracotta/10 to-transparent blur-2xl rounded-full pointer-events-none scale-95" 
                 aria-hidden="true" 
               />
               
-              <div className="relative w-[230px] sm:w-[270px] md:w-[310px] lg:w-[350px] aspect-[310/257] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-[3px] border-turmeric shadow-[0_16px_40px_rgba(128,0,0,0.35)] ring-4 ring-terracotta/20 transition-transform duration-300 hover:scale-[1.02]">
+              <div className="relative w-[170px] sm:w-[210px] md:w-[260px] lg:w-[300px] aspect-[462/460] transition-transform duration-300 hover:scale-[1.02]">
                 <Image
-                  src="/hero-portrait.png"
+                  src="/hero-thaniga.png"
                   alt="MTC N. Thaniga - Chennai North West District Secretary, TVK"
                   fill
                   priority
-                  sizes="(max-width: 640px) 230px, (max-width: 768px) 310px, 350px"
-                  className="object-cover object-center w-full h-full"
+                  sizes="(max-width: 640px) 170px, (max-width: 768px) 260px, 300px"
+                  className="object-contain object-bottom drop-shadow-[0_10px_20px_rgba(128,0,0,0.15)]"
                 />
               </div>
             </div>

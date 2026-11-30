@@ -11,11 +11,11 @@ import { storyContent } from '@/content/story';
 
 export function InteractiveStory() {
   return (
-    <div className="relative w-full overflow-x-clip pb-12 sm:pb-16">
+    <div className="relative w-full pb-12 sm:pb-16">
       {/* Warm Ambient Background without 3D WebGL */}
       <div className="fixed inset-0 pointer-events-none z-0" aria-hidden="true">
-        {/* Soft Chennai Golden Hour Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#FBF1DC] via-[#F6E7CB] to-[#FBF1DC] dark:from-[#24140B] dark:via-[#2F1A0F] dark:to-[#1B120C]" />
+        {/* Soft Chennai TVK Theme Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9] via-[#FDF7EC] to-[#FFFDF9] dark:from-[#180202] dark:via-[#240404] dark:to-[#180202]" />
         
         {/* Subtle radial warmth behind main content */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full bg-turmeric/5 dark:bg-turmeric/10 blur-3xl pointer-events-none" />

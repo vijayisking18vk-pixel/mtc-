@@ -137,7 +137,7 @@ export function Footer() {
               <li className="pt-1">
                 <Link
                   href="/#contact"
-                  className="inline-flex items-center gap-1 text-[11px] font-mono text-terracotta dark:text-turmeric hover:underline"
+                  className="inline-flex items-center gap-1 text-[11px] font-mono text-turmeric hover:underline font-bold"
                 >
                   <span>{lang === 'ta' ? 'பொதுமக்கள் புகார் பெட்டி ➜' : 'Grievance Desk ➜'}</span>
                 </Link>

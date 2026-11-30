@@ -144,7 +144,7 @@ export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
                 <div className="led-matrix text-2xl sm:text-3xl font-bold font-mono">
                   {c.value}
                   {c.suffix && (
-                    <span className="text-xs sm:text-sm font-sans ml-1 text-terracotta font-bold">
+                    <span className="text-xs sm:text-sm font-sans ml-1 text-turmeric font-bold">
                       {c.suffix}
                     </span>
                   )}
@@ -355,7 +355,7 @@ export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
             <span className="w-1.5 h-1.5 rounded-full bg-turmeric/80" />
             <span>MTC ROUTE TH-83</span>
           </div>
-          <span className="text-turmeric font-bold truncate">
+          <span className="text-terracotta dark:text-turmeric font-bold truncate">
             {lang === 'ta' ? 'MTC N. தணிகா' : 'MTC N. THANIGA'}
           </span>
         </div>

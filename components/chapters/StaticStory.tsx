@@ -11,11 +11,11 @@ import { NextStopStrip } from '@/components/ui/NextStopStrip';
 
 export function StaticStory() {
   return (
-    <div className="relative w-full overflow-x-clip pb-12 sm:pb-16">
+    <div className="relative w-full pb-12 sm:pb-16">
       {/* 2D Layered Parallax Background Graphic */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        {/* Layer 1: Warm Golden Hour Sky */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#F3D7B5] via-[#E8C5A5] to-[#FBF1DC] dark:from-[#24140B] dark:via-[#3B2416] dark:to-[#1B120C]" />
+        {/* Layer 1: Warm TVK Palette Sky */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9] via-[#FDF7EC] to-[#FFFDF9] dark:from-[#180202] dark:via-[#240404] dark:to-[#180202]" />
 
         {/* Layer 2: Distant Chennai Skyline / Silhouettes */}
         <div
