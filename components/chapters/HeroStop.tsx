@@ -108,7 +108,7 @@ export function HeroStop() {
       aria-label="Introduction - MTC N. Thaniga"
     >
       {/* Pinned Viewport Container (Sticky until scroll animation completes and runway ends) */}
-      <div className="sticky top-0 w-full h-screen max-h-[100svh] overflow-hidden flex flex-col justify-between items-center px-4 sm:px-6 pt-16 sm:pt-20 pb-8 sm:pb-10 bg-cream">
+      <div className="sticky top-0 w-full h-screen max-h-[100svh] overflow-hidden flex flex-col justify-between items-center px-4 sm:px-6 pt-12 sm:pt-20 pb-4 sm:pb-10 bg-cream">
         
         {/* Warm Ambient Radial Glow (Brand Guidelines Turmeric & Terracotta) */}
         <div
@@ -126,7 +126,7 @@ export function HeroStop() {
             style={{ scale: videoScale, y: videoY }}
             className="w-full max-w-3xl mx-auto flex justify-center transition-transform duration-100 ease-out shrink-0 relative transform-gpu will-change-transform"
           >
-            <div className="relative w-full h-36 sm:h-44 md:h-52 lg:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-turmeric bg-terracotta-dark shadow-2xl ring-2 ring-terracotta/40">
+            <div className="relative w-full h-28 sm:h-44 md:h-52 lg:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-turmeric bg-terracotta-dark shadow-2xl ring-2 ring-terracotta/40">
               <video
                 ref={videoRef}
                 src="/hero-bus-route.mp4"
@@ -237,7 +237,7 @@ export function HeroStop() {
               {/* Mobile "Scroll for more" Button: Rendered directly BELOW the photo */}
               <button
                 onClick={() => jumpToStop(1)}
-                className="md:hidden mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer z-10"
+                className="md:hidden mt-2 inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-lg active:scale-95 cursor-pointer z-20"
                 aria-label="Scroll for more"
               >
                 <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
@@ -248,20 +248,24 @@ export function HeroStop() {
 
         </div>
 
-        {/* Floating Scroll Cue at initial entrance (Vanishes on first scroll) */}
+        {/* Floating Scroll Cue at initial entrance (Vanishes on first scroll - Prominent and Tappable) */}
         <motion.div
           style={{ opacity: hintOpacity }}
-          className="absolute bottom-10 sm:bottom-12 flex flex-col items-center gap-1 text-teak/70 font-mono text-xs pointer-events-none select-none z-20"
+          className="absolute bottom-12 sm:bottom-10 flex flex-col items-center gap-1.5 pointer-events-auto z-30"
           aria-hidden="true"
         >
-          <span className="text-[11px] font-bold tracking-wider uppercase">
-            {lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}
-          </span>
-          <span className="text-terracotta font-bold text-sm">↓</span>
+          <button
+            onClick={() => jumpToStop(1)}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold shadow-xl active:scale-95 cursor-pointer transition-all"
+            aria-label="Scroll for more"
+          >
+            <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
+            <span className="text-turmeric font-bold text-xs animate-bounce">↓</span>
+          </button>
         </motion.div>
 
-        {/* Chennai Scenery Silhouette Strip at Bottom */}
-        <div className="w-full shrink-0 max-h-7 sm:max-h-8 overflow-hidden opacity-80 pointer-events-none select-none">
+        {/* Chennai Scenery Silhouette Strip at Bottom (Desktop / Tablet only to preserve vertical clearance on mobile) */}
+        <div className="w-full shrink-0 max-h-7 sm:max-h-8 overflow-hidden opacity-80 pointer-events-none select-none hidden sm:block">
           <ChennaiSceneryStrip />
         </div>
 

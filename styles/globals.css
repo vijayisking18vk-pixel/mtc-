@@ -137,24 +137,25 @@ body {
 
 /* Selection */
 ::selection {
-  background-color: #F0A81C;
-  color: #24140B;
+  background-color: #FFD700;
+  color: #800000;
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #24140B;
+  background: #180202;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #C0462B;
+  background: #800000;
   border-radius: 4px;
+  border: 1px solid #FFD700;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #F0A81C;
+  background: #FFD700;
 }
