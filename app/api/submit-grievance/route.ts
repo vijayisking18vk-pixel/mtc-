@@ -33,7 +33,7 @@ export async function POST(req: NextRequest) {
         cache: 'no-store',
       });
       const html = await res.text();
-      const match = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*(.*?);<\/script>/s);
+      const match = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*([\s\S]*?);<\/script>/);
       if (match) {
         const parsed = JSON.parse(match[1]);
         const items = parsed?.[1]?.[1] || [];

@@ -172,7 +172,10 @@ export function Header() {
                 key={idx}
                 onClick={() => handleNavClick(item.stop)}
                 className={`text-[11px] lg:text-xs xl:text-sm font-medium transition-colors hover:text-terracotta dark:hover:text-turmeric focus:outline-none focus:ring-1 focus:ring-turmeric px-1 lg:px-1.5 py-1 rounded whitespace-nowrap ${
-                  !isSubpage && activeStopIndex >= item.stop && activeStopIndex < item.stop + 2
+                  !isSubpage &&
+                  typeof item.stop === 'number' &&
+                  activeStopIndex >= item.stop &&
+                  activeStopIndex < item.stop + 2
                     ? 'text-terracotta dark:text-turmeric font-bold underline underline-offset-4 decoration-2 decoration-turmeric'
                     : 'text-teak dark:text-cream/90'
                 }`}
