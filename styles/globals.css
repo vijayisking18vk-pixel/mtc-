@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --terracotta: #C0462B;
+  --turmeric: #F0A81C;
+  --teak: #3B2416;
+  --cream: #FBF1DC;
+  --clay: #E3B58A;
+
+  --bg-primary: #FBF1DC;
+  --bg-secondary: #F4E5C7;
+  --bg-card: #FFFDF9;
+  --text-primary: #3B2416;
+  --text-secondary: #6B4931;
+  --border-color: #E3B58A;
+}
+
+.dark {
+  --bg-primary: #24140B;
+  --bg-secondary: #3B2416;
+  --bg-card: #2D190E;
+  --text-primary: #FBF1DC;
+  --text-secondary: #E3B58A;
+  --border-color: #533522;
+}
+
+html, body {
+  overflow-x: clip;
+  max-width: 100vw;
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Paper Bus Ticket Styling */
+.bus-ticket {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1.5px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px -4px rgba(59, 36, 22, 0.08);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bus-ticket:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px -5px rgba(59, 36, 22, 0.15);
+}
+
+.dark .bus-ticket:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+/* Perforated Stub Edge on Left */
+.perforated-edge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  background-image: radial-gradient(circle at 0px 50%, var(--bg-primary) 5px, transparent 6px);
+  background-size: 12px 18px;
+  background-repeat: repeat-y;
+}
+
+/* Punched Hole Mark */
+.punched-hole {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Amber LED Dot Matrix Style */
+.led-matrix {
+  font-family: var(--font-dots), monospace;
+  color: #F0A81C;
+  text-shadow: 0 0 6px rgba(240, 168, 28, 0.7);
+  letter-spacing: 0.06em;
+}
+
+/* Bus STOP LED Lamp */
+.stop-led {
+  transition: all 0.3s ease;
+  background-color: #24140B;
+  color: #6B4931;
+  border: 1.5px solid #533522;
+}
+
+.stop-led.lit {
+  background-color: #F0A81C;
+  color: #24140B;
+  border-color: #FFE082;
+  box-shadow: 0 0 16px rgba(240, 168, 28, 0.8), 0 0 30px rgba(240, 168, 28, 0.4);
+}
+
+/* Scenery Drift Keyframes */
+@keyframes sceneryDrift {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.scenery-drift {
+  animation: sceneryDrift 75s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scenery-drift {
+    animation: none;
+  }
+}
+
+/* Prevent iOS Safari input zoom by ensuring 16px on mobile */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    font-size: 16px !important;
+  }
+}
+
+/* Selection */
+::selection {
+  background-color: #F0A81C;
+  color: #24140B;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #24140B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C0462B;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #F0A81C;
+}

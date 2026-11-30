@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 76" fill="none" width="100%" height="100%">
+  <!-- Outer Route Board Container -->
+  <rect x="2" y="2" width="336" height="72" rx="10" fill="#3B2416" stroke="#F0A81C" stroke-width="2.5"/>
+  <rect x="6" y="6" width="328" height="64" rx="8" fill="#24140B" stroke="#E3B58A" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+
+  <!-- Left Turmeric MTC Box -->
+  <rect x="12" y="12" width="68" height="52" rx="6" fill="#F0A81C"/>
+  <text x="46" y="45" font-family="'Doto', monospace, sans-serif" font-size="23" font-weight="900" fill="#24140B" text-anchor="middle" letter-spacing="1">MTC</text>
+
+  <!-- N. THANIGA in Cream -->
+  <text x="92" y="36" font-family="'Instrument Serif', 'DM Sans', serif" font-size="22" font-weight="800" fill="#FBF1DC" letter-spacing="1">N. THANIGA</text>
+
+  <!-- Thin Turmeric Line Below -->
+  <line x1="92" y1="44" x2="320" y2="44" stroke="#F0A81C" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Sub-line: கொளத்தூரின் வழித்துணை in small Tiro Tamil -->
+  <text x="92" y="60" font-family="'Tiro Tamil', 'Mukta Malar', serif" font-size="11.5" font-weight="600" fill="#E3B58A" letter-spacing="0.3">கொளத்தூரின் வழித்துணை</text>
+  <circle cx="320" cy="44" r="3" fill="#C0462B" stroke="#F0A81C" stroke-width="1.2"/>
+</svg>
