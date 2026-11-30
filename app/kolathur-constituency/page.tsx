@@ -269,11 +269,11 @@ export default function KolathurConstituencyPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-clay/20">
-                <tr className="bg-emerald-500/5">
+                <tr className="bg-turmeric/20 border-l-4 border-turmeric">
                   <td className="py-3.5 px-4 font-bold text-teak dark:text-cream">V.S. Babu</td>
-                  <td className="py-3.5 px-4 font-mono font-semibold text-terracotta dark:text-turmeric">TVK</td>
-                  <td className="py-3.5 px-4 text-right font-mono font-bold">82,997</td>
-                  <td className="py-3.5 px-4 text-center font-bold text-emerald-600 dark:text-emerald-400">Won (+8,795)</td>
+                  <td className="py-3.5 px-4 font-mono font-black text-terracotta dark:text-turmeric">TVK</td>
+                  <td className="py-3.5 px-4 text-right font-mono font-bold text-terracotta dark:text-turmeric">82,997</td>
+                  <td className="py-3.5 px-4 text-center font-bold text-terracotta dark:text-turmeric">Won (+8,795)</td>
                 </tr>
                 <tr>
                   <td className="py-3.5 px-4 font-medium text-teak dark:text-cream">M.K. Stalin</td>

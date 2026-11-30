@@ -53,8 +53,8 @@ export function VictoryPathSection() {
                 className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute top-3 left-3">
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-turmeric font-mono text-[11px] font-bold border border-turmeric/30">
-                  <Award className="w-3 h-3 text-turmeric" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-turmeric text-terracotta font-mono text-[11px] sm:text-xs font-black border border-white/60 shadow-lg">
+                  <Award className="w-3.5 h-3.5 text-terracotta" />
                   {t(photo.tag)}
                 </span>
               </div>
@@ -74,10 +74,10 @@ export function VictoryPathSection() {
       </div>
 
       {/* Culminating Leadership Commitment Card */}
-      <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#3B2416] via-[#2A160B] to-[#1F1007] text-cream border-2 border-turmeric shadow-2xl overflow-hidden mb-8">
-        {/* Subtle Decorative Star/Emblem Glow */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-turmeric/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-terracotta/15 rounded-full blur-3xl pointer-events-none" />
+      <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#800000] via-[#5A0000] to-[#380000] text-cream border-2 border-turmeric shadow-2xl overflow-hidden mb-8 ring-2 ring-turmeric/30">
+        {/* Subtle Decorative TVK Gold / Maroon Glow */}
+        <div className="absolute top-0 right-0 w-64 h-64 bg-turmeric/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 bg-turmeric/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="w-full md:w-3/4 space-y-2 sm:space-y-3 text-center md:text-left">
@@ -88,7 +88,7 @@ export function VictoryPathSection() {
             <blockquote className="font-displayTa text-base sm:text-lg md:text-xl font-bold text-cream leading-relaxed">
               &ldquo;{t(vp.quote)}&rdquo;
             </blockquote>
-            <p className="font-mono text-xs sm:text-sm text-amber-200/90 font-medium">
+            <p className="font-mono text-xs sm:text-sm text-turmeric font-semibold">
               {t(vp.leader)}
             </p>
           </div>
@@ -96,11 +96,11 @@ export function VictoryPathSection() {
           <div className="w-full md:w-1/4 flex flex-col items-center justify-center shrink-0">
             <button
               onClick={scrollToNext}
-              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-turmeric text-teak hover:bg-turmeric-light font-mono text-xs font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-turmeric text-terracotta hover:bg-turmeric-light font-mono text-xs font-black transition-all shadow-lg active:scale-95 cursor-pointer border border-white/40"
               aria-label="Continue to Stop 10 Ground Archives"
             >
               <span>{lang === 'ta' ? 'அடுத்து: கள ஆவணங்கள்' : 'Next: Archives'}</span>
-              <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
+              <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform text-terracotta" />
             </button>
           </div>
         </div>

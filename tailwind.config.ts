@@ -12,29 +12,43 @@ const config: Config = {
     extend: {
       colors: {
         terracotta: {
-          DEFAULT: '#C0462B',
-          dark: '#A33720',
-          light: '#D3583C',
+          DEFAULT: '#800000',
+          dark: '#5A0000',
+          light: '#A00000',
         },
         turmeric: {
-          DEFAULT: '#F0A81C',
-          dark: '#D48E0D',
-          light: '#FFBC33',
+          DEFAULT: '#FFD700',
+          dark: '#E6C200',
+          light: '#FFE44D',
         },
         teak: {
-          DEFAULT: '#3B2416',
-          dark: '#24140B',
-          light: '#533522',
+          DEFAULT: '#2B0000',
+          dark: '#180000',
+          light: '#420808',
         },
         cream: {
-          DEFAULT: '#FBF1DC',
-          dark: '#F0E2C3',
-          light: '#FFF9ED',
+          DEFAULT: '#FDFBF7',
+          dark: '#2A0404',
+          light: '#FFFFFF',
         },
         clay: {
-          DEFAULT: '#E3B58A',
-          dark: '#C89667',
-          light: '#EFC7A2',
+          DEFAULT: '#D4AF37',
+          dark: '#B89628',
+          light: '#E6C86E',
+        },
+        tvk: {
+          maroon: {
+            DEFAULT: '#800000',
+            dark: '#5A0000',
+            deep: '#3D0000',
+            light: '#9E0000',
+          },
+          gold: {
+            DEFAULT: '#FFD700',
+            dark: '#E6C200',
+            light: '#FFE44D',
+            bright: '#FFEA00',
+          },
         },
       },
       fontFamily: {

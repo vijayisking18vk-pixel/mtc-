@@ -98,11 +98,11 @@ export function Header() {
       }`}
     >
       {/* 1. ROUTE BOARD HEADER (Bus Front Destination Board) */}
-      <div className="w-full bg-teak-dark py-1.5 px-3 sm:px-6 border-b border-turmeric/50 flex items-center justify-between text-xs font-mono shadow-inner overflow-hidden">
+      <div className="w-full bg-[#500000] py-1.5 px-3 sm:px-6 border-b-2 border-turmeric flex items-center justify-between text-xs font-mono shadow-inner overflow-hidden">
         {/* Left: Route Number Box in Amber Dot-Matrix */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-1 px-2 py-0.5 rounded bg-turmeric text-teak font-black text-[11px] sm:text-xs tracking-wider shadow-sm">
-            <Bus className="w-3.5 h-3.5 text-teak" />
+          <div className="flex items-center gap-1 px-2.5 py-0.5 rounded bg-turmeric text-terracotta font-black text-[11px] sm:text-xs tracking-wider shadow-sm">
+            <Bus className="w-3.5 h-3.5 text-terracotta" />
             <span>{siteConfig.routeNumber}</span>
           </div>
 
@@ -125,10 +125,10 @@ export function Header() {
 
         {/* Right: Reserved Seat Sticker & Subtitle */}
         <div className="flex items-center gap-2 text-[10px] sm:text-xs shrink-0">
-          <span className="hidden sm:inline px-2 py-0.5 rounded bg-terracotta/80 text-white font-bold text-[10px] tracking-widest border border-amber-300/30">
+          <span className="hidden sm:inline px-2 py-0.5 rounded bg-terracotta text-turmeric font-bold text-[10px] tracking-widest border border-turmeric/60 shadow-xs">
             {t(storyContent.header.reservedSeatSticker)}
           </span>
-          <span className="text-turmeric/90 font-medium hidden md:inline">
+          <span className="text-turmeric font-semibold hidden md:inline">
             DEPOT: PERAMBUR
           </span>
           {siteConfig.enableOfficialTVKMark && (
@@ -143,8 +143,8 @@ export function Header() {
       <div
         className={`w-full transition-all duration-200 ${
           isScrolled
-            ? 'bg-cream/95 dark:bg-teak/95 backdrop-blur-md shadow-md py-1.5 sm:py-2 border-b border-clay/30'
-            : 'bg-cream/90 dark:bg-teak/90 backdrop-blur-sm py-2 sm:py-2.5 border-b border-clay/20'
+            ? 'bg-cream/95 dark:bg-teak/95 backdrop-blur-md shadow-md py-1.5 sm:py-2 border-b-2 border-turmeric/40'
+            : 'bg-cream/90 dark:bg-teak/90 backdrop-blur-sm py-2 sm:py-2.5 border-b border-turmeric/30'
         }`}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-5 flex items-center justify-between gap-2">
@@ -210,12 +210,12 @@ export function Header() {
             {/* Language Switch Button */}
             <button
               onClick={toggleLang}
-              className="flex items-center gap-1.5 px-3 py-1 sm:py-1.5 rounded-full border border-terracotta/50 dark:border-turmeric/50 bg-white/80 dark:bg-teak-dark/80 text-xs font-bold text-terracotta dark:text-turmeric hover:bg-terracotta hover:text-white dark:hover:bg-turmeric dark:hover:text-teak transition-all focus:outline-none focus:ring-2 focus:ring-turmeric shadow-sm active:scale-95"
+              className="flex items-center gap-1.5 px-3 py-1 sm:py-1.5 rounded-full border-2 border-turmeric bg-terracotta text-xs font-black text-turmeric hover:bg-turmeric hover:text-terracotta transition-all focus:outline-none focus:ring-2 focus:ring-turmeric shadow-sm active:scale-95"
               aria-label={`Switch website language to ${lang === 'en' ? 'Tamil' : 'English'}`}
               title={`Switch website language to ${lang === 'en' ? 'Tamil' : 'English'}`}
             >
               <Languages className="w-3.5 h-3.5 text-turmeric shrink-0" />
-              <span className="font-semibold text-xs tracking-wide">
+              <span className="font-bold text-xs tracking-wide">
                 {lang === 'en' ? 'தமிழ்' : 'English'}
               </span>
             </button>

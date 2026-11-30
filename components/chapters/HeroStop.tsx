@@ -121,7 +121,7 @@ export function HeroStop() {
             style={{ scale: videoScale, y: videoY }}
             className="w-full max-w-3xl mx-auto flex justify-center transition-transform duration-100 ease-out shrink-0 relative"
           >
-            <div className="relative w-full h-36 sm:h-44 md:h-52 lg:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-teak bg-teak-dark shadow-2xl">
+            <div className="relative w-full h-36 sm:h-44 md:h-52 lg:h-56 rounded-2xl sm:rounded-3xl overflow-hidden border-3 sm:border-4 border-turmeric bg-terracotta-dark shadow-2xl ring-2 ring-terracotta/40">
               <video
                 ref={videoRef}
                 src="/hero-bus-route.mp4"
@@ -138,7 +138,7 @@ export function HeroStop() {
 
               {/* Small photo of Thalapathy Vijay placed right over the 4-sided star in the bottom right of the video */}
               <div className="absolute bottom-0 sm:bottom-2.5 right-2.5 sm:right-4 z-20 pointer-events-none">
-                <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-turmeric bg-teak-dark shadow-xl ring-1 ring-black/40">
+                <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border-2 border-turmeric bg-terracotta-dark shadow-xl ring-2 ring-terracotta/60">
                   <Image
                     src="/vijay.png"
                     alt="Thalapathy Vijay - TVK President"
@@ -168,63 +168,63 @@ export function HeroStop() {
               {/* Leader Name (Single Primary Name in Active Language - No Redundant Duplication) */}
               <h1 className="mb-1 leading-tight">
                 {lang === 'ta' ? (
-                  <span className="font-displayTa text-3xl sm:text-4xl lg:text-5xl font-bold text-teak tracking-wide block">
+                  <span className="font-displayTa text-3xl sm:text-4xl lg:text-5xl font-bold text-terracotta tracking-wide block">
                     MTC N. தணிகா
                   </span>
                 ) : (
-                  <span className="font-displayEn text-3xl sm:text-4xl lg:text-5xl font-black text-teak tracking-tight block">
+                  <span className="font-displayEn text-3xl sm:text-4xl lg:text-5xl font-black text-terracotta tracking-tight block">
                     MTC N. THANIGA
                   </span>
                 )}
               </h1>
 
               {/* Sub-line (Clean single-language line, neat spacing) */}
-              <p className="font-displayTa text-sm sm:text-base text-terracotta font-semibold mb-3">
+              <p className="font-displayTa text-sm sm:text-base text-terracotta font-bold mb-3">
                 {lang === 'ta' ? 'கொளத்தூரின் வழித்துணை' : 'Kolathur’s Fellow Traveller'}
               </p>
 
-              {/* Credentials / Badges (Clean TVK Secretary Badge - Removed Makkal Sevagar & TH-83) */}
+              {/* Credentials / Badges (Clean TVK Secretary Badge - TVK Maroon with TVK Gold Border) */}
               <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3.5">
-                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta/15 text-terracotta border border-terracotta/40 text-xs sm:text-sm font-mono font-bold shadow-xs">
-                  <Shield className="w-3.5 h-3.5 text-terracotta shrink-0" />
+                <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-terracotta text-turmeric border-2 border-turmeric text-xs sm:text-sm font-mono font-bold shadow-md">
+                  <Shield className="w-3.5 h-3.5 text-turmeric shrink-0" />
                   <span>{lang === 'ta' ? 'த.வெ.க. மாவட்டச் செயலாளர்' : 'TVK District Secretary'}</span>
                 </div>
               </div>
 
               {/* Core Mission Statement (Concise, authentic, readable) */}
-              <p className="text-xs sm:text-sm text-teak/80 font-bodyTa leading-relaxed max-w-md mb-3.5 hidden md:block">
+              <p className="text-xs sm:text-sm text-teak/85 font-bodyTa leading-relaxed max-w-md mb-3.5 hidden md:block">
                 {lang === 'ta'
                   ? 'வண்டி ஓட்டிய கை, இப்போது மக்களுக்காக உழைக்கிறது. மக்களோடு மக்களாக வளர்ந்த எளிய உழைப்பாளி.'
                   : 'The hand that drove the city bus now labours for the people. An ordinary working man who became a leader without ever leaving the people.'}
               </p>
 
-              {/* Small "Scroll for more" Button at the bottom (Replaced continue journey link) */}
+              {/* Small "Scroll for more" Button at the bottom (TVK Maroon and Gold) */}
               <button
                 onClick={() => jumpToStop(1)}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-turmeric/20 hover:bg-turmeric text-teak hover:text-teak border border-turmeric/60 text-xs font-mono font-bold transition-all shadow-xs active:scale-95 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-terracotta hover:bg-terracotta-dark text-turmeric hover:text-white border-2 border-turmeric text-xs font-mono font-bold transition-all shadow-md active:scale-95 cursor-pointer"
                 aria-label="Scroll for more"
               >
                 <span>{lang === 'ta' ? 'மேலும் தொடர கீழே உருட்டவும்' : 'Scroll for more'}</span>
-                <span className="text-terracotta font-bold text-xs">↓</span>
+                <span className="text-turmeric font-bold text-xs">↓</span>
               </button>
             </div>
 
-            {/* B. Right Block: Transparent Portrait of Thaniga (Blends seamlessly with background, zero box/borders) */}
-            <div className="w-full md:w-5/12 flex justify-center items-end relative mt-2 md:mt-0">
-              {/* Soft warm ambient radial glow behind the silhouette */}
+            {/* B. Right Block: Chest-Cropped Portrait with Background (Preserves original background, framed in TVK Gold) */}
+            <div className="w-full md:w-5/12 flex justify-center items-center relative mt-2 md:mt-0">
+              {/* Soft warm TVK Gold ambient radial glow */}
               <div 
-                className="absolute inset-0 bg-radial from-turmeric/25 via-turmeric/10 to-transparent blur-2xl rounded-full pointer-events-none scale-95" 
+                className="absolute inset-0 bg-radial from-turmeric/35 via-terracotta/20 to-transparent blur-3xl rounded-full pointer-events-none scale-105" 
                 aria-hidden="true" 
               />
               
-              <div className="relative w-[180px] sm:w-[210px] md:w-[240px] lg:w-[265px] aspect-[462/796] transition-transform duration-300 hover:scale-[1.02]">
+              <div className="relative w-[230px] sm:w-[270px] md:w-[310px] lg:w-[350px] aspect-[310/257] rounded-2xl sm:rounded-3xl overflow-hidden border-2 sm:border-[3px] border-turmeric shadow-[0_16px_40px_rgba(128,0,0,0.35)] ring-4 ring-terracotta/20 transition-transform duration-300 hover:scale-[1.02]">
                 <Image
                   src="/hero-portrait.png"
                   alt="MTC N. Thaniga - Chennai North West District Secretary, TVK"
                   fill
                   priority
-                  sizes="(max-width: 640px) 190px, (max-width: 768px) 260px, 295px"
-                  className="object-contain object-bottom drop-shadow-[0_12px_24px_rgba(59,36,22,0.22)]"
+                  sizes="(max-width: 640px) 230px, (max-width: 768px) 310px, 350px"
+                  className="object-cover object-center w-full h-full"
                 />
               </div>
             </div>

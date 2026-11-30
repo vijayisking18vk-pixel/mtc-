@@ -13,7 +13,7 @@ export function Footer() {
   const { jumpToStop } = useScrollRoute();
 
   return (
-    <footer className="w-full bg-teak-dark text-cream/90 pt-10 sm:pt-12 pb-8 border-t-2 border-turmeric/50 relative z-10">
+    <footer className="w-full bg-gradient-to-b from-[#500000] to-[#240000] text-cream/90 pt-10 sm:pt-12 pb-8 border-t-2 border-turmeric relative z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 pb-8 sm:pb-10 border-b border-clay/20 items-start">
           {/* Col 1: Logo & Route Identity */}
@@ -36,7 +36,7 @@ export function Footer() {
               <span>{lang === 'ta' ? 'வழித்தடம்: மக்கள் சேவை ➜ கொளத்தூர்' : 'ROUTE: SERVICE ➜ KOLATHUR'}</span>
             </div>
             <div className="flex items-center gap-2 text-xs font-mono pt-1">
-              <span className="px-2 py-0.5 rounded bg-turmeric text-teak font-bold text-[10px]">
+              <span className="px-2 py-0.5 rounded bg-turmeric text-terracotta font-black text-[10px]">
                 {lang === 'ta' ? 'மக்கள் சேவை' : "PEOPLE'S SERVICE"}
               </span>
               <span className="text-clay/90 font-medium">
@@ -157,7 +157,7 @@ export function Footer() {
 
             <button
               onClick={() => jumpToStop(0)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-turmeric text-teak font-bold text-xs hover:bg-terracotta hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-turmeric w-fit active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-turmeric text-terracotta font-black text-xs hover:bg-turmeric-light transition-colors focus:outline-none focus:ring-2 focus:ring-turmeric w-fit active:scale-95 shadow-md"
             >
               <ArrowUp className="w-3.5 h-3.5" />
               <span>{lang === 'ta' ? 'மேலே செல்க' : 'Back to Top'}</span>

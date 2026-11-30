@@ -311,7 +311,7 @@ export function ContactSection() {
                 type="button"
                 onClick={handleDirectSubmit}
                 disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 rounded-xl bg-teak dark:bg-teak-dark hover:bg-teak/90 text-turmeric font-bold text-sm shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-turmeric active:scale-[0.98] border border-turmeric/40"
+                className="w-full flex items-center justify-center gap-2 px-4 py-3 sm:py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-dark text-turmeric font-bold text-sm shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-turmeric active:scale-[0.98] border-2 border-turmeric"
               >
                 <CheckCircle className="w-4 h-4 text-turmeric shrink-0" />
                 <span>
