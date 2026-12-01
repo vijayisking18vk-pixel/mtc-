@@ -245,11 +245,11 @@ export const storyContent = {
       yearOrStop: "சாரதி",
       destinationTitle: { ta: "ஓட்டுநர் இருக்கை", en: "The Driver's Seat" },
       headline: {
-        ta: "பேருந்து சாரதியிலிருந்து மக்கள் சேவைக்கு.",
+        ta: "மக்கள் சேவைக்காகத் துறந்த ஓட்டுநர் இருக்கை.",
         en: "The hands on the wheel.",
       },
       shortLine: {
-        ta: "அரசுப் பேருந்து ஓட்டுநர் பணியைத் துறந்து முழுநேர மக்கள் பணிக்கு வந்தவர்.",
+        ta: "16 ஆண்டுகால அரசுப் பணியை விடுத்து, மக்களின் அன்றாடத் தேவைகளுக்காக முழுநேரக் களப்பணிக்கு வந்தவர்.",
         en: "Stepped down from government bus driving to serve the people full-time.",
       },
       chips: [
