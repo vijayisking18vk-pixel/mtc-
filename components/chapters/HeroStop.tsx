@@ -174,7 +174,7 @@ export function HeroStop() {
               {/* Leader Name (Single Primary Name in Active Language - No Redundant Duplication) */}
               <h1 className="mb-0.5 sm:mb-1 leading-tight">
                 {lang === 'ta' ? (
-                  <span className="font-displayTa text-2xl sm:text-4xl lg:text-5xl font-bold text-terracotta tracking-wide block">
+                  <span className="font-displayTa text-2xl sm:text-4xl lg:text-5xl font-bold text-terracotta tracking-normal block">
                     MTC N. தணிகா
                   </span>
                 ) : (
@@ -200,7 +200,7 @@ export function HeroStop() {
               {/* Core Mission Statement (Concise, authentic, readable) */}
               <p className="text-xs sm:text-sm text-teak/85 font-bodyTa leading-relaxed max-w-md mb-3 hidden md:block">
                 {lang === 'ta'
-                  ? 'வண்டி ஓட்டிய கை, இப்போது மக்களுக்காக உழைக்கிறது. மக்களோடு மக்களாக வளர்ந்த எளிய உழைப்பாளி.'
+                  ? 'வண்டி ஓட்டிய கரங்கள் இன்று மக்களுக்காக உழைக்கின்றன; மக்களோடு மக்களாக உயர்ந்த எளிய உழைப்பாளி.'
                   : 'The hand that drove the city bus now labours for the people. An ordinary working man who became a leader without ever leaving the people.'}
               </p>
 

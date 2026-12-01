@@ -15,15 +15,15 @@ const stopDestinations = [
   { ta: "மக்கள் சேவை ➜ கொளத்தூர்", en: "SERVICE ➜ KOLATHUR" },
   { ta: "எழும்பூர் (1983)", en: "EGMORE (1983)" },
   { ta: "பள்ளி நாட்கள்", en: "SCHOOL DAYS" },
-  { ta: "கைவினை & உழைப்பு", en: "HANDCRAFT & LABOUR" },
+  { ta: "பன்முக உழைப்பு", en: "SKILLED TRADES & LABOUR" },
   { ta: "ரசிகர் மன்றம் (1998)", en: "RASIGAR MANDRAM (1998)" },
-  { ta: "சாரதி இருக்கை (MTC)", en: "THE DRIVER'S SEAT (MTC)" },
+  { ta: "ஓட்டுநர் இருக்கை (MTC)", en: "THE DRIVER'S SEAT (MTC)" },
   { ta: "கழகப் பொறுப்புகள் (த.வெ.க)", en: "TVK RESPONSIBILITIES" },
   { ta: "மக்கள் சேவை & நிவாரணம்", en: "SERVICE & RELIEF" },
   { ta: "தொண்டர்களுடன்", en: "WITH THE CADRES" },
   { ta: "அரசியலுக்கு அப்பால்", en: "BEYOND THE STAGE" },
   { ta: "கள ஆவணங்கள்", en: "GROUND ARCHIVES" },
-  { ta: "இறங்குமிடம் ➜ குறைதீர்ப்பு", en: "TERMINUS ➜ GRIEVANCE HUB" },
+  { ta: "குறைதீர்ப்பு மையம்", en: "TERMINUS ➜ GRIEVANCE HUB" },
   { ta: "தளபதியுடன் வெற்றிப் பயணம்", en: "THE VICTORY PATH" },
 ];
 

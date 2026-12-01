@@ -10,7 +10,7 @@ import { ScrollRouteProgress } from '@/components/ui/ScrollRouteProgress';
 import { Footer } from '@/components/ui/Footer';
 
 const notoSerifTamil = Noto_Serif_Tamil({
-  weight: ['500', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   subsets: ['tamil'],
   variable: '--font-display-ta',
   display: 'swap',
@@ -18,7 +18,7 @@ const notoSerifTamil = Noto_Serif_Tamil({
 });
 
 const hindMadurai = Hind_Madurai({
-  weight: ['400', '500'],
+  weight: ['400', '500', '600', '700'],
   subsets: ['tamil'],
   variable: '--font-body-ta',
   display: 'swap',

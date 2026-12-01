@@ -33,7 +33,7 @@ export function GallerySection() {
           <FileText className="w-3.5 h-3.5" />
           STOP #10 · {lang === 'ta' ? 'கள ஆவணங்கள்' : 'GROUND ARCHIVES'}
         </span>
-        <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-teak dark:text-cream mt-2 sm:mt-3 tracking-tight">
+        <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-teak dark:text-cream mt-2 sm:mt-3 leading-snug">
           {lang === 'ta' ? 'களப் பணிகள் & சமூக ஆவணக் குறிப்புகள்' : 'Ground Dispatches & Civic Field Records'}
         </h2>
         <p className="text-xs sm:text-base text-teak/70 dark:text-clay/90 max-w-2xl mx-auto mt-2 px-2 font-bodyTa leading-relaxed">
@@ -137,7 +137,7 @@ export function GallerySection() {
         >
           <span>
             {lang === 'ta'
-              ? '↓ அடுத்த நிறுத்தம்: இறங்குமிடம் (மக்கள் குறைதீர்வு)'
+              ? '↓ அடுத்த நிறுத்தம்: மக்கள் குறைதீர்ப்பு மையம்'
               : '↓ Next Stop: Terminus (Public Grievances)'}
           </span>
         </a>

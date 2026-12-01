@@ -69,7 +69,7 @@ export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
     }
   };
 
-  const serialCode = `TH83-TKT-0${chapter.stopNumber}`;
+  const serialCode = `MTC-ST-0${chapter.stopNumber}`;
 
   return (
     <section
@@ -353,7 +353,7 @@ export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
         <div className="mt-5 pt-3 border-t border-dashed border-clay/40 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-clay">
           <div className="flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-turmeric/80" />
-            <span>MTC ROUTE TH-83</span>
+            <span>{lang === 'ta' ? 'மக்கள் தடம் · கொளத்தூர்' : 'MTC · KOLATHUR'}</span>
           </div>
           <span className="text-terracotta dark:text-turmeric font-bold truncate">
             {lang === 'ta' ? 'MTC N. தணிகா' : 'MTC N. THANIGA'}

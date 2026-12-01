@@ -52,12 +52,12 @@ const config: Config = {
         },
       },
       fontFamily: {
-        displayTa: ['"Tiro Tamil"', 'var(--font-display-ta)', 'serif'],
+        displayTa: ['var(--font-display-ta)', '"Tiro Tamil"', 'serif'],
         displayEn: ['"Instrument Serif"', 'var(--font-display-en)', 'serif'],
-        bodyTa: ['"Mukta Malar"', 'var(--font-body-ta)', 'sans-serif'],
+        bodyTa: ['var(--font-body-ta)', '"Mukta Malar"', 'sans-serif'],
         bodyEn: ['"DM Sans"', 'var(--font-body-en)', 'sans-serif'],
         dots: ['"Doto"', 'var(--font-dots)', 'monospace'],
-        quote: ['"Kavivanar"', 'cursive'],
+        quote: ['"Kavivanar"', 'var(--font-display-ta)', 'cursive'],
       },
       boxShadow: {
         'route-glow': '0 0 25px rgba(240, 168, 28, 0.4)',

@@ -169,9 +169,9 @@ export function ContactSection() {
 
         {/* Headline: Terminus Reached */}
         <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8">
-          <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-terracotta dark:text-turmeric leading-tight">
+          <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-terracotta dark:text-turmeric leading-snug">
             {lang === 'ta'
-              ? 'இறங்குமிடம் வந்துவிட்டது. உங்கள் பிரச்சனையைச் சொல்லுங்கள்.'
+              ? 'உங்கள் குறைகளை நேரடியாகப் பகிருங்கள்.'
               : 'Terminus Reached. Tell Me Your Problem.'}
           </h2>
           {/* Signature Quote (Brand Guidelines Page 4 & 5: Kavivanar font, Terracotta) */}

@@ -61,7 +61,7 @@ export interface StoryChapter {
 
 export const storyContent = {
   header: {
-    routeNumber: "TH-83",
+    routeNumber: "MTC",
     taglinePrimary: {
       ta: "மக்கள் பாதையில் தணிகா",
       en: "Thaniga on the People's Path",
@@ -101,11 +101,11 @@ export const storyContent = {
       yearOrStop: "1983",
       destinationTitle: { ta: "எழும்பூர்", en: "Egmore" },
       headline: {
-        ta: "இங்கே தொடங்கியது பயணம்.",
+        ta: "பயணத்தின் தொடக்கம்.",
         en: "The journey begins here.",
       },
       shortLine: {
-        ta: "சென்னை எழும்பூரில் எளிய உழைக்கும் குடும்பத்தில் பிறந்தேன்.",
+        ta: "சென்னை எழும்பூரில் உழைக்கும் எளிய குடும்பத்தில் பிறந்தார்.",
         en: "Born into a humble, hardworking family in Egmore, Chennai.",
       },
       chips: [
@@ -115,8 +115,8 @@ export const storyContent = {
       moreDetails: {
         summary: { ta: "பெற்றோர் மற்றும் பின்னணி", en: "Parents & Background" },
         items: [
-          { ta: "பெற்றோர்: திரு. வி. நடராஜன் மற்றும் திருமதி என். குப்பம்மாள்.", en: "Parents: V. Natarajan and N. Kupammal." },
-          { ta: "அடித்தட்டு மக்களின் எளிய வாழ்வியலை இயல்பாக உணர்ந்து வளர்ந்த தொடக்கம்.", en: "Raised with an intuitive understanding of working-class realities." },
+          { ta: "பெற்றோர்: திரு. வி. நடராஜன் — திருமதி என். குப்பம்மாள்.", en: "Parents: V. Natarajan and N. Kupammal." },
+          { ta: "உழைக்கும் சாமானிய மக்களின் அன்றாட வாழ்வியலைச் சிறுவயதிலிருந்தே நேரில் உணர்ந்து வளர்ந்தார்.", en: "Raised with an intuitive understanding of working-class realities." },
         ],
       },
     },
@@ -129,54 +129,54 @@ export const storyContent = {
       yearOrStop: "பள்ளி",
       destinationTitle: { ta: "பள்ளி நாட்கள்", en: "School Days" },
       headline: {
-        ta: "கற்ற முதல் பாடங்கள்.",
+        ta: "கல்வியும் முதல் பாடங்களும்.",
         en: "The very first lessons.",
       },
       shortLine: {
-        ta: "கொளத்தூரின் அரசு மற்றும் உதவிபெறும் பள்ளிகளில் கற்ற கல்வி.",
+        ta: "கொளத்தூர் சுற்றுவட்டாரப் பள்ளிகளில் பயின்ற பள்ளிப் பருவம்.",
         en: "Educated in the classrooms and neighbourhood schools of Kolathur.",
       },
       chips: [
         { label: { ta: "விவேகானந்தா பள்ளி (UKG வரை)", en: "Vivekananda School (till UKG)" } },
-        { label: { ta: "மாநகராட்சி பள்ளி (வகுப்பு 1-5)", en: "Corporation School (Classes 1-5)" } },
+        { label: { ta: "மாநகராட்சிப் பள்ளி (வகுப்பு 1-5)", en: "Corporation School (Classes 1-5)" } },
         { label: { ta: "ஜானகிராமன் பள்ளி", en: "Janakiraman School" } },
         { label: { ta: "ஜமாலியா மேல்நிலைப் பள்ளி (வகுப்பு 6-10)", en: "Jamalia Higher Sec. School (6-10)" } },
       ],
       moreDetails: {
         summary: { ta: "பள்ளி விவரங்கள்", en: "Education Details" },
         items: [
-          { ta: "கொளத்தூர் விவேகானந்தா பள்ளியில் ஆரம்பக் கல்வி பயின்றேன்.", en: "Attended Vivekananda School, Kolathur up to UKG." },
-          { ta: "மாநகராட்சி மற்றும் ஜானகிராமன் பள்ளியில் 1 முதல் 5 ஆம் வகுப்பு வரை பயின்றேன்.", en: "Studied Classes 1 to 5 at Corporation & Janakiraman schools." },
-          { ta: "ஜமாலியா மேல்நிலைப் பள்ளியில் 6 முதல் 10 ஆம் வகுப்பு வரை படித்து முடித்தேன்.", en: "Completed high school at Jamalia Higher Secondary School (Classes 6 to 10)." },
+          { ta: "கொளத்தூர் விவேகானந்தா பள்ளியில் ஆரம்பக் கல்வி (UKG வரை) பயின்றார்.", en: "Attended Vivekananda School, Kolathur up to UKG." },
+          { ta: "மாநகராட்சி மற்றும் ஜானகிராமன் பள்ளிகளில் 1 முதல் 5-ஆம் வகுப்பு வரை படித்தார்.", en: "Studied Classes 1 to 5 at Corporation & Janakiraman schools." },
+          { ta: "ஜமாலியா மேல்நிலைப் பள்ளியில் 6 முதல் 10-ஆம் வகுப்பு வரை பள்ளிப் படிப்பை நிறைவு செய்தார்.", en: "Completed high school at Jamalia Higher Secondary School (Classes 6 to 10)." },
         ],
       },
     },
 
-    // Stop 3 · கைவினை
+    // Stop 3 · பன்முக உழைப்பு
     {
       id: "stop-3-craftsman",
       stopNumber: 3,
       stopCode: "ST-03",
-      yearOrStop: "கைவினை",
-      destinationTitle: { ta: "கைவினை", en: "Handcraft & Labour" },
+      yearOrStop: "உழைப்பு",
+      destinationTitle: { ta: "பன்முக உழைப்பு", en: "Skilled Trades & Labour" },
       headline: {
-        ta: "எல்லா வேலையும் தெரிந்தவன்.",
+        ta: "உழைப்பால் உயர்ந்த பன்முகத் திறன்.",
         en: "Learned every honest trade.",
       },
       shortLine: {
-        ta: "வியர்வை சிந்தி உழைத்துக் கற்ற கரங்கள்.",
+        ta: "வியர்வை சிந்தி நேர்மையாக உழைத்துப் பல தொழில்களைக் கற்ற கரங்கள்.",
         en: "Hands forged through genuine, honest manual labour.",
       },
       chips: [
-        { label: { ta: "மின்சாரம் (Electrician)", en: "Electrical" }, icon: "bulb" },
-        { label: { ta: "தச்சு (Carpenter)", en: "Carpentry" }, icon: "hammer" },
-        { label: { ta: "வண்ணம் (Painter)", en: "Painting" }, icon: "brush" },
+        { label: { ta: "மின்பணியாளர் (Electrician)", en: "Electrical" }, icon: "bulb" },
+        { label: { ta: "தச்சுப் பணி (Carpenter)", en: "Carpentry" }, icon: "hammer" },
+        { label: { ta: "வர்ணப் பூச்சு (Painter)", en: "Painting" }, icon: "brush" },
       ],
       moreDetails: {
         summary: { ta: "உழைப்பின் அனுபவம்", en: "Work Experience" },
         items: [
-          { ta: "எந்த வேலையையும் இழுத்துப் போட்டுச் செய்யும் சுபாவத்தால் 'எல்லா வேலையும் தெரிந்தவன்' என்ற பெயர் உருவானது.", en: "Earned the reputation of 'one who knows every trade' by taking pride in all manual work." },
-          { ta: "உழைப்பின் வலியை நானே வாழ்ந்து பார்த்ததால், சாமானிய மக்களின் சுமை புரிகிறது.", en: "Having lived through manual toil, I feel the daily struggles of working families in my bones." },
+          { ta: "எந்தத் தொழிலையும் தயங்காமல் பொறுப்போடு கற்றுச் சிறப்பாகச் செய்யும் பண்பால், அனைவராலும் போற்றப்படும் 'பன்முகத் திறனாளர்' என்ற நற்பெயரைப் பெற்றார்.", en: "Earned the reputation of 'one who knows every trade' by taking pride in all manual work." },
+          { ta: "உழைப்பின் சவால்களை நேரில் அனுபவித்து வாழ்ந்ததால், சாமானிய மக்களின் அன்றாடச் சுமைகளை ஆழமாகப் புரிந்துகொண்டவர்.", en: "Having lived through manual toil, I feel the daily struggles of working families in my bones." },
         ],
       },
     },
@@ -193,7 +193,7 @@ export const storyContent = {
         en: "One movement, one route.",
       },
       shortLine: {
-        ta: "தளபதி விஜய் ரசிகர் மன்றத்தில் 17 ஆண்டுகள் களப்பணி.",
+        ta: "தளபதி விஜய் ரசிகர் மன்றத்தில் 17 ஆண்டுகள் அயராத களப்பணி.",
         en: "17 dedicated years as Mandram Vice President standing with cadres.",
       },
       counters: [
@@ -201,14 +201,14 @@ export const storyContent = {
       ],
       chips: [
         { label: { ta: "1998 · இயக்கத்தில் இணைவு", en: "1998 · Joined Movement" }, icon: "flag" },
-        { label: { ta: "2020 பகுதித் தலைவர்", en: "2020 Pagudhi Thalaivar" }, icon: "award" },
+        { label: { ta: "2020 · பகுதித் தலைவர்", en: "2020 Pagudhi Thalaivar" }, icon: "award" },
       ],
       moreDetails: {
         summary: { ta: "மன்றப் பயணம்", en: "Movement Journey" },
         items: [
-          { ta: "1998-ல் விஜய் ரசிகர் மன்றத்தில் சாதாரணத் தொண்டனாக இணைந்தேன்.", en: "Joined Thalapathy Vijay's fan movement in 1998." },
-          { ta: "17 ஆண்டுகள் தொடர்ந்து மன்றத் துணைத் தலைவராக அடிமட்டத் தோழர்களுடன் நின்றேன்.", en: "Served 17 continuous years as Mandram Thunai Thalaivar (Vice President)." },
-          { ta: "2020-ல் ரசிகர் மன்றம் மக்கள் இயக்கமான போது பகுதித் தலைவராகப் பொறுப்பேற்றேன்.", en: "In 2020, as the Mandram became an Iyakkam, was appointed Pagudhi Thalaivar." },
+          { ta: "1998-ஆம் ஆண்டு தளபதி விஜய் ரசிகர் மன்றத்தில் அடிமட்டத் தொண்டராகப் பயணத்தைத் தொடங்கினார்.", en: "Joined Thalapathy Vijay's fan movement in 1998." },
+          { ta: "17 ஆண்டுகள் தொடர்ந்து மன்றத் துணைத் தலைவராகச் சக தோழர்களோடு தோள் கொடுத்து நின்றார்.", en: "Served 17 continuous years as Mandram Thunai Thalaivar (Vice President)." },
+          { ta: "2020-ல் ரசிகர் மன்றம் மக்கள் இயக்கமாக உருவெடுத்தபோது பகுதித் தலைவராகப் பொறுப்பேற்றுப் பணியாற்றினார்.", en: "In 2020, as the Mandram became an Iyakkam, was appointed Pagudhi Thalaivar." },
         ],
       },
       images: [
@@ -245,11 +245,11 @@ export const storyContent = {
       yearOrStop: "சாரதி",
       destinationTitle: { ta: "ஓட்டுநர் இருக்கை", en: "The Driver's Seat" },
       headline: {
-        ta: "வண்டி ஓட்டிய கை.",
+        ta: "வண்டி ஓட்டிய கரங்கள்.",
         en: "The hands on the wheel.",
       },
       shortLine: {
-        ta: "அரசுப் பேருந்து ஓட்டுநர் பணியைத் துறந்து மக்கள் பணிக்கு வந்தேன்.",
+        ta: "அரசுப் பேருந்து ஓட்டுநர் பணியைத் துறந்து முழுநேர மக்கள் பணிக்கு வந்தவர்.",
         en: "Stepped down from government bus driving to serve the people full-time.",
       },
       chips: [
@@ -260,9 +260,9 @@ export const storyContent = {
       moreDetails: {
         summary: { ta: "சாரதி வாழ்வு", en: "Driving Experience" },
         items: [
-          { ta: "பெரம்பூர் பணிமனை ஓட்டுநராகப் பணியைத் தொடங்கி, சென்னையின் சாலைகளில் பேருந்தை இயக்கினேன்.", en: "Began as a Perambur depot driver, navigating the main arteries of Chennai." },
-          { ta: "அதிகாலை முதல் நள்ளிரவு வரை பயணிக்கும் சாமானிய மக்களின் முகங்களைப் படித்து உணர்ந்த காலம்.", en: "Deeply understood commuters' everyday realities from behind the steering wheel." },
-          { ta: "கழகத்தில் முழுநேர மக்கள் பணிக்காக அரசுப் பேருந்து ஓட்டுநர் பணியைத் துறந்தேன்.", en: "Left the government job to dedicate my life full-time to TVK grassroots work." },
+          { ta: "பெரம்பூர் பணிமனை ஓட்டுநராகப் பணியாற்றி, சென்னை சாலைகளில் மக்களின் அன்றாடப் பயணத்தில் பங்கேற்றார்.", en: "Began as a Perambur depot driver, navigating the main arteries of Chennai." },
+          { ta: "அதிகாலை முதல் நள்ளிரவு வரை பயணிக்கும் சாமானிய மக்களின் வாழ்வியலை ஓட்டுநர் இருக்கையிலிருந்தே நெருக்கமாக அறிந்தார்.", en: "Deeply understood commuters' everyday realities from behind the steering wheel." },
+          { ta: "தமிழக வெற்றிக் கழகத்தில் முழுநேர மக்கள் சேவையாற்ற அரசுப் பேருந்து ஓட்டுநர் பணியை மனமுவந்து துறந்தார்.", en: "Left the government job to dedicate my life full-time to TVK grassroots work." },
         ],
       },
       images: [
@@ -288,11 +288,11 @@ export const storyContent = {
       yearOrStop: "TVK",
       destinationTitle: { ta: "கழகப் பொறுப்புகள்", en: "TVK Responsibilities" },
       headline: {
-        ta: "தொண்டனாய் வளர்ந்த பாதை.",
+        ta: "தொண்டனாய் உழைத்து உயர்ந்த பாதை.",
         en: "Rising with the cadres.",
       },
       shortLine: {
-        ta: "மேடையிலிருந்து அல்ல, தெருக்களில் நின்று ஆற்றிய உழைப்பு.",
+        ta: "மேடைப் பேச்சால் அல்ல, தெருக்களில் நின்று ஆற்றிய உழைப்பால் கிடைத்த பொறுப்பு.",
         en: "Built through ground-level sweat, step by step.",
       },
       timeline: [
@@ -340,7 +340,7 @@ export const storyContent = {
       ],
     },
 
-    // Stop 7 · மக்கள் சேவகன்
+    // Stop 7 · மக்கள் சேவை
     {
       id: "stop-7-service",
       stopNumber: 7,
@@ -348,11 +348,11 @@ export const storyContent = {
       yearOrStop: "சேவை",
       destinationTitle: { ta: "மக்கள் சேவை", en: "People's Service" },
       headline: {
-        ta: "பிரச்சனை வந்தால், முதல் ஆள்.",
+        ta: "பிரச்சனை என்றால் முதலில் நிற்பவர்.",
         en: "First to show up when trouble strikes.",
       },
       shortLine: {
-        ta: "வார்த்தைகளில் அல்ல, களத்தில் செய்த மக்கள் நற்பணிகள்.",
+        ta: "சொல்லில் அல்ல, செயலால் மக்களுக்குத் துணை நிற்கும் நற்பணிகள்.",
         en: "Real ground relief and civic action, not empty stage speeches.",
       },
       chips: [
@@ -365,9 +365,9 @@ export const storyContent = {
       moreDetails: {
         summary: { ta: "மக்கள் பணிகள் விவரம்", en: "Welfare Details" },
         items: [
-          { ta: "விலையில்லா உணவகம் மூலம் எளிய மக்களுக்குத் தொடர்ந்து பசியாற்றி வருகிறேன்.", en: "Free community food distribution providing meals to needy neighbours." },
-          { ta: "முட்டை பால் திட்டம் (தொடர்ந்து நடைபெற்று வருகிறது) மற்றும் படிப்பகம் அமைத்து மாணவர் கல்விக்கு ஊக்கம்.", en: "Ongoing egg & milk nutrition for youth, and community study centre." },
-          { ta: "வர்தா புயல் வெள்ள நிவாரண உதவி; கொளத்தூரில் கழிவுநீர் மற்றும் குடிநீர் சீரமைப்பு.", en: "Vardah flood relief assistance, alongside persistent resolution of sewage and drinking water leaks." },
+          { ta: "விலையில்லா உணவகம் மூலம் எளிய மக்களுக்குத் தொடர்ந்து பசியாற்றி வருகிறார்.", en: "Free community food distribution providing meals to needy neighbours." },
+          { ta: "முட்டை-பால் திட்டம் மற்றும் தளபதி படிப்பகம் மூலம் மாணவர்களின் ஆரோக்கியத்திற்கும் கல்விக்கும் துணை நிற்கிறார்.", en: "Ongoing egg & milk nutrition for youth, and community study centre." },
+          { ta: "வர்தா புயல் வெள்ள நிவாரண உதவிகள் மற்றும் கொளத்தூரில் கழிவுநீர், குடிநீர் பிரச்சனைகளுக்குத் தொடர்ந்து தீர்வு கண்டு வருகிறார்.", en: "Vardah flood relief assistance, alongside persistent resolution of sewage and drinking water leaks." },
         ],
       },
       images: [
@@ -430,22 +430,22 @@ export const storyContent = {
       yearOrStop: "தோழமை",
       destinationTitle: { ta: "தொண்டர்களுடன்", en: "With Cadres" },
       headline: {
-        ta: "தொண்டர்களில் ஒருவன்.",
+        ta: "தொண்டர்களில் ஒருவராய்...",
         en: "One among the cadres.",
       },
       shortLine: {
-        ta: "எளிதில் அணுகக்கூடிய எளிய மனிதன்; தொண்டர்களே என் குடும்பம்.",
+        ta: "எளிதில் அணுகக்கூடிய இனிய பண்பு; கழகத் தோழர்களே தனது குடும்பம்.",
         en: "Deeply approachable; treating every grassroots volunteer as family.",
       },
       chips: [
         { label: { ta: "வி.எஸ். பாபு அவர்களுடன் கொளத்தூர் களப்பணி", en: "Groundwork in Kolathur with VS Babu" }, icon: "users" },
-        { label: { ta: "எப்போதும் எளிதில் அணுகக்கூடியவன்", en: "Always Approachable & Humble" } },
+        { label: { ta: "எப்போதும் எளிதில் அணுகக்கூடியவர்", en: "Always Approachable & Humble" } },
       ],
       moreDetails: {
         summary: { ta: "தோழமை சுபாவம்", en: "Comradeship Spirit" },
         items: [
-          { ta: "ஆடம்பரமோ அதிகார தோரணையோ இன்றி, தொண்டர்களின் சுக துக்கங்களில் முதல் ஆளாக நிற்பவன்.", en: "Always the first to show up for cadres in times of grief or joy, without hierarchy." },
-          { ta: "கொளத்தூரில் வி.எஸ். பாபு அவர்களுடன் இணைந்து அடிமட்டக் களப்பணிகளை முன்னின்று நடத்தினேன்.", en: "Stood with VS Babu in Kolathur to build the door-to-door cadre network." },
+          { ta: "பதவித் திமிரோ ஆடம்பரமோ இன்றி, தொண்டர்களின் இன்ப துன்பங்களில் முதல் ஆளாகத் துணை நிற்பவர்.", en: "Always the first to show up for cadres in times of grief or joy, without hierarchy." },
+          { ta: "கொளத்தூரில் வி.எஸ். பாபு அவர்களுடன் இணைந்து அடிமட்டக் கழகக் கட்டமைப்பை வலுப்படுத்த முன்னின்று உழைத்தார்.", en: "Stood with VS Babu in Kolathur to build the door-to-door cadre network." },
         ],
       },
       images: [
@@ -487,7 +487,7 @@ export const storyContent = {
         en: "Beyond the political stage.",
       },
       shortLine: {
-        ta: "தளபதியின் ஆக்‌ஷன் காட்சிகளை மிகவும் ரசிக்கும் எளிய மனிதன்.",
+        ta: "அரசியல் களத்தைத் தாண்டி, தளபதியின் ஆக்‌ஷன் திரைப்படங்களை விரும்பி ரசிக்கும் எளிய மனிதர்.",
         en: "A simple neighbour who loves cinema and high-energy action.",
       },
       films: [
@@ -531,7 +531,7 @@ export const storyContent = {
 
   contactForm: {
     terminalHeader: {
-      ta: "இறங்குமிடம் வந்துவிட்டது",
+      ta: "மக்கள் குறைதீர்ப்பு மையம்",
       en: "TERMINUS REACHED",
     },
     title: {
@@ -581,7 +581,7 @@ export const storyContent = {
         areaRequired: { ta: "பகுதி அல்லது தெருவை உள்ளிடவும்", en: "Please enter your area or street" },
         messageRequired: { ta: "தயவுசெய்து பிரச்சனையின் விவரத்தைக் குறிப்பிடவும்", en: "Please describe the problem" },
         successNotice: {
-          ta: "நன்றி! உங்கள் தகவல் தயாராக உள்ளது. செயலியைத் திறந்து அனுப்பவும்.",
+          ta: "நன்றி! உங்கள் கோரிக்கை பதிவு செய்யப்பட்டது. செயலியைத் திறந்து அனுப்பவும்.",
           en: "Thank you! Your ticket is stamped. Please send it in your messaging app.",
         },
       },

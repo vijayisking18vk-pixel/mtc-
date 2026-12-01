@@ -24,7 +24,7 @@ export function NextStopStrip() {
     { num: 0, ta: 'தொடக்கப் புள்ளி (முகப்பு)', en: 'Starting Point (Hero)' },
     { num: 1, ta: 'எழும்பூர் (1983)', en: 'Egmore (1983)' },
     { num: 2, ta: 'பள்ளி நாட்கள்', en: 'School Days' },
-    { num: 3, ta: 'கைவினை உழைப்பு', en: 'Craftsmanship & Labour' },
+    { num: 3, ta: 'பன்முக உழைப்பு', en: 'Skilled Trades & Labour' },
     { num: 4, ta: 'ரசிகர் மன்றம் (1998)', en: 'Rasigar Mandram (1998)' },
     { num: 5, ta: 'ஓட்டுநர் இருக்கை', en: "The Driver's Seat" },
     { num: 6, ta: 'கழகப் பொறுப்புகள்', en: 'TVK Responsibilities' },
@@ -32,7 +32,7 @@ export function NextStopStrip() {
     { num: 8, ta: 'தொண்டர்களுடன்', en: 'With Cadres' },
     { num: 9, ta: 'சிறு குறிப்பு', en: 'Personal Note' },
     { num: 10, ta: 'கள ஆவணங்கள்', en: 'Ground Archives' },
-    { num: 11, ta: 'இறங்குமிடம்', en: 'Terminus' },
+    { num: 11, ta: 'குறைதீர்ப்பு மையம்', en: 'Terminus' },
   ];
 
   const nextIndex = activeStopIndex + 1;
@@ -51,9 +51,9 @@ export function NextStopStrip() {
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 text-xs sm:text-sm">
         {/* Left: Next Stop Announcement in Amber LED matrix */}
         <div className="flex items-center gap-2 sm:gap-3 truncate">
-          {/* MTC Bus Route Code Chip */}
+          {/* MTC Bus Route Badge */}
           <span className="px-2 py-0.5 rounded bg-turmeric text-teak font-mono font-black text-[10px] sm:text-xs shrink-0 shadow-xs">
-            TH-83
+            MTC
           </span>
 
           {/* Pulsing LED Dot */}
@@ -73,7 +73,7 @@ export function NextStopStrip() {
             </span>
             <span className="led-matrix font-mono font-bold text-xs sm:text-sm text-turmeric truncate">
               {isTerminus
-                ? (lang === 'ta' ? 'இறங்குமிடம் வந்துவிட்டது' : 'Terminus Reached')
+                ? (lang === 'ta' ? 'பயணம் நிறைவடைந்தது' : 'Terminus Reached')
                 : nextStop
                 ? (lang === 'ta' ? nextStop.ta : nextStop.en)
                 : (lang === 'ta' ? 'மக்கள் பாதை' : "People's Route")}

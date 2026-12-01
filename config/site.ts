@@ -30,7 +30,7 @@ export const siteConfig = {
   },
 
   // Bus Theme Route Meta
-  routeNumber: "TH-83", // Decorative route code (Thaniga 1983)
+  routeNumber: "MTC",
   routeTerminus: {
     en: "PEOPLE'S SERVICE",
     ta: "மக்கள் சேவை",

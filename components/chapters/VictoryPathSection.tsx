@@ -28,7 +28,7 @@ export function VictoryPathSection() {
           <Sparkles className="w-3.5 h-3.5 text-turmeric" />
           {t(vp.badge)}
         </span>
-        <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-teak dark:text-cream mt-2 sm:mt-3 tracking-tight">
+        <h2 className="font-displayTa text-2xl sm:text-3xl md:text-4xl font-bold text-teak dark:text-cream mt-2 sm:mt-3 leading-snug">
           {t(vp.title)}
         </h2>
         <p className="text-xs sm:text-base text-teak/70 dark:text-clay/90 max-w-2xl mx-auto mt-2 px-2 font-bodyTa leading-relaxed">
