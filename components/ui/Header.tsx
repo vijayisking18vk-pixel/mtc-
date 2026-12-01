@@ -215,7 +215,7 @@ export function Header() {
               title={`Switch website language to ${lang === 'en' ? 'Tamil' : 'English'}`}
             >
               <Languages className="w-3.5 h-3.5 text-turmeric shrink-0" />
-              <span className="font-bold text-xs tracking-wide">
+              <span className="font-bold text-xs">
                 {lang === 'en' ? 'தமிழ்' : 'English'}
               </span>
             </button>

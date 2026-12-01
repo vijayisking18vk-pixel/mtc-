@@ -168,8 +168,10 @@ export default function RootLayout({
         <meta name="constituency" content="Kolathur Constituency, Chennai, Tamil Nadu (கொளத்தூர் தொகுதி)" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/TAU-Neythal.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/TAU-Neythal-Bold.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Doto:wght@700&family=Instrument+Serif:ital@0;1&family=Kavivanar&family=Mukta+Malar:wght@400;500;600&family=Tiro+Tamil:ital@0;1&display=swap"
+          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Doto:wght@700&family=Instrument+Serif:ital@0;1&family=Kavivanar&display=swap"
           rel="stylesheet"
         />
         <link rel="preload" href="/hero.jpg" as="image" />

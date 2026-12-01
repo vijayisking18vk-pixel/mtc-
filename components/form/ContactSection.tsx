@@ -174,8 +174,8 @@ export function ContactSection() {
               ? 'உங்கள் குறைகளை நேரடியாகப் பகிருங்கள்.'
               : 'Terminus Reached. Tell Me Your Problem.'}
           </h2>
-          {/* Signature Quote (Brand Guidelines Page 4 & 5: Kavivanar font, Terracotta) */}
-          <p className="font-quote text-xl sm:text-2xl md:text-3xl text-terracotta my-2.5 font-normal tracking-wide drop-shadow-2xs">
+          {/* Signature Quote (Brand Guidelines: TAU-Neythal, Terracotta) */}
+          <p className="font-quote text-xl sm:text-2xl md:text-3xl text-terracotta my-2.5 font-normal drop-shadow-2xs">
             {lang === 'ta' ? '“உங்கள் பிரச்சனை, என் பொறுப்பு.”' : '“Your problem is my responsibility.”'}
           </p>
           <p className="text-xs sm:text-base text-teak/85 dark:text-cream/90 mt-1 font-bodyTa leading-relaxed">

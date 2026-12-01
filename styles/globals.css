@@ -2,6 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'TAU-Neythal';
+  src: url('/fonts/TAU-Neythal.ttf') format('truetype');
+  font-weight: 100 599;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'TAU-Neythal';
+  src: url('/fonts/TAU-Neythal-Bold.ttf') format('truetype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC;
+}
+
+@font-face {
+  font-family: 'TAU-Neythal';
+  src: url('/fonts/TAU-Neythal-Italic.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0B80-0BFF, U+200C-200D, U+25CC;
+}
+
 :root {
   --terracotta: #800000;
   --turmeric: #FFD700;
@@ -39,6 +66,7 @@ body {
   position: relative;
   width: 100%;
   min-height: 100%;
+  font-family: 'TAU-Neythal', var(--font-body-en), 'DM Sans', system-ui, sans-serif;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.65;
@@ -88,10 +116,16 @@ body {
 
 /* Gold LED Dot Matrix Style */
 .led-matrix {
-  font-family: var(--font-dots), monospace;
+  font-family: 'TAU-Neythal', var(--font-dots), monospace;
   color: #FFD700;
   text-shadow: 0 0 8px rgba(255, 215, 0, 0.85);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+}
+
+/* Preserve natural Tamil script ligature spacing when Tamil is active */
+html[lang="ta"] .led-matrix,
+html[lang="ta"] [class*="tracking-"] {
+  letter-spacing: normal;
 }
 
 /* Bus STOP LED Lamp */
