@@ -245,7 +245,7 @@ export const storyContent = {
       yearOrStop: "சாரதி",
       destinationTitle: { ta: "ஓட்டுநர் இருக்கை", en: "The Driver's Seat" },
       headline: {
-        ta: "வண்டி ஓட்டிய கரங்கள்.",
+        ta: "பேருந்து சாரதியிலிருந்து மக்கள் சேவைக்கு.",
         en: "The hands on the wheel.",
       },
       shortLine: {

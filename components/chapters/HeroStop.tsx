@@ -200,7 +200,7 @@ export function HeroStop() {
               {/* Core Mission Statement (Concise, authentic, readable) */}
               <p className="text-xs sm:text-sm text-teak/85 font-bodyTa leading-relaxed max-w-md mb-3 hidden md:block">
                 {lang === 'ta'
-                  ? 'வண்டி ஓட்டிய கரங்கள் இன்று மக்களுக்காக உழைக்கின்றன; மக்களோடு மக்களாக உயர்ந்த எளிய உழைப்பாளி.'
+                  ? 'மாநகரப் பேருந்து ஓட்டிய கரங்கள் இன்று மக்களுக்காக உழைக்கின்றன; மக்களோடு மக்களாக உயர்ந்த எளிய உழைப்பாளி.'
                   : 'The hand that drove the city bus now labours for the people. An ordinary working man who became a leader without ever leaving the people.'}
               </p>
 
