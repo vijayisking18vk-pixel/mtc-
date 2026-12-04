@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useScrollRoute } from '@/lib/ScrollContext';
 import { siteConfig } from '@/config/site';
-import { Bus, ArrowUp, ExternalLink, Compass, Building2 } from 'lucide-react';
+import { Bus, ArrowUp, Compass, Building2 } from 'lucide-react';
 
 export function Footer() {
   const { lang, t } = useLanguage();

@@ -1,13 +1,19 @@
-'use client';
-
 import React from 'react';
+import dynamic from 'next/dynamic';
 import { HeroStop } from './HeroStop';
 import { ChapterStopCard } from './ChapterStopCard';
-import { GallerySection } from '@/components/gallery/GallerySection';
-import { ContactSection } from '@/components/form/ContactSection';
-import { VictoryPathSection } from './VictoryPathSection';
 import { NextStopStrip } from '@/components/ui/NextStopStrip';
 import { storyContent } from '@/content/story';
+
+const VictoryPathSection = dynamic(() =>
+  import('./VictoryPathSection').then((mod) => mod.VictoryPathSection)
+);
+const GallerySection = dynamic(() =>
+  import('@/components/gallery/GallerySection').then((mod) => mod.GallerySection)
+);
+const ContactSection = dynamic(() =>
+  import('@/components/form/ContactSection').then((mod) => mod.ContactSection)
+);
 
 export function InteractiveStory() {
   return (

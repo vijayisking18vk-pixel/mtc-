@@ -26,7 +26,7 @@ export async function POST(req: NextRequest) {
     const formattedSummary = `[${channel.toUpperCase()}] பெயர்: ${name} | பகுதி: ${area} | பிரச்சனை: ${issueType} | விவரம்: ${message}`;
 
     // 1. Fetch live Google Form structure to dynamically discover entry IDs
-    let entryMap: Record<string, string> = {};
+    const entryMap: Record<string, string> = {};
     try {
       const res = await fetch(GOOGLE_FORM_VIEW_URL, {
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
@@ -35,10 +35,12 @@ export async function POST(req: NextRequest) {
       const html = await res.text();
       const match = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*([\s\S]*?);<\/script>/);
       if (match) {
-        const parsed = JSON.parse(match[1]);
-        const items = parsed?.[1]?.[1] || [];
+        type FormQuestionMeta = [string, Array<[string, ...unknown[]]>?];
+        type FormItemTuple = [unknown, string?, unknown?, number?, FormQuestionMeta[]?];
+        const parsed = JSON.parse(match[1]) as [unknown, [unknown, FormItemTuple[]?]?];
+        const items: FormItemTuple[] = parsed?.[1]?.[1] || [];
 
-        items.forEach((item: any) => {
+        items.forEach((item) => {
           const title = (item?.[1] || '').toLowerCase().trim();
           const entryId = item?.[4]?.[0]?.[0];
           const type = item?.[3]; // 0: short answer, 1: paragraph, 2: multiple choice
@@ -111,10 +113,11 @@ export async function POST(req: NextRequest) {
       message: 'Grievance recorded successfully in Google Form registry',
       googleStatus: postRes.status,
     });
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error submitting grievance to Google Form:', err);
+    const errorMessage = err instanceof Error ? err.message : 'Internal error';
     return NextResponse.json(
-      { success: false, error: err.message || 'Internal error' },
+      { success: false, error: errorMessage },
       { status: 500 }
     );
   }

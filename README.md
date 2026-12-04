@@ -1,179 +1,109 @@
-# MTC N. THANIGA (எம்.டி.சி. என். தணிகா) — "The Route"
-### Narrative 3D Scroll-Driven Personal Website | Makkal Sevagar, TVK Kolathur Chennai
+# MTC N. THANIGA (MTC N. தணிகா) — Official Portfolio & Civic Route
 
 > **"மக்களை விட்டு ஒருபோதும் பிரியாமல், மக்களோடு மக்களாக வளர்ந்த எளிய உழைப்பாளி."**  
 > *"An ordinary working man who became a leader without ever leaving the people."*
 
----
-
-## 🚌 1. Concept: "The Route" (பயணப் பாதை)
-
-Thaniga drove an MTC bus across Chennai before becoming a grassroots people's leader. This entire website is conceptualised as **ONE BUS JOURNEY**.
-- **Scrolling = Traveling along a route.**
-- **Each life chapter is a BUS STOP** with the year displayed on its 3D amber dot-matrix stop sign.
-- The 3D camera travels along a smooth curved CatmullRom spline through a stylised Chennai street at golden hour, transitioning across dawn (childhood), warm daylight (trades), night (MTC driving years), and radiant golden light (grassroots service).
-- If WebGL is unavailable or the user has enabled `prefers-reduced-motion`, the site automatically switches to `<StaticStory />`, an elegant 2D layered parallax experience with zero layout shift or broken blank screen.
+Official bilingual (Tamil & English) Next.js App Router portfolio and Kolathur civic resource for **MTC N. Thaniga**, Chennai North West District Secretary of Tamilaga Vettri Kazhagam (TVK).
 
 ---
 
-## 🎨 2. Brand Design System ("Turmeric & Terracotta")
+## 🚌 Concept & Architecture
 
-| Role | Color | Hex Code | Purpose |
+Built around MTC N. Thaniga's 16-year journey as an MTC city bus driver (`Perambur Depot · Route 46`) stepping into full-time public service in Kolathur:
+- **Scroll-Driven Bus Journey (`/`)**: Scroll-pinned HTML5 bus-route windscreen (`HeroStop`), 9 milestone paper bus-ticket chapters (`Stops 1–9`), *The Victory Path Continues with Thalapathy* (`#victory-path`), Ground Archives (`#gallery`), and the Grievance Hub (`#contact`).
+- **Civic & Electoral Dossiers**:
+  - `/kolathur-constituency` — Kolathur assembly constituency facts, 2026 result, by-election status, and `FAQPage` + `Person` JSON-LD.
+  - `/know-kolathur` — Local civic directory (pincode `600099`, Corporation Ward 64, RTO `TN 05`, Periyar Hospital, ornamental fish market, helplines).
+- **Grievance Intake API (`/api/submit-grievance`)**: App Router `POST` handler submitting grievances directly to Google Forms alongside WhatsApp and email dispatch.
+
+---
+
+## 🎨 Brand Palette & Typography
+
+| Role | Color | Hex | Usage |
 | :--- | :--- | :--- | :--- |
-| **Primary** | Terracotta | `#C0462B` | Headers, hero badges, top board trim |
-| **Secondary** | Turmeric | `#F0A81C` | Route lines, LED matrix dots, accents, highlights |
-| **Dark Text/BG** | Teak | `#3B2416` | Text, ticket borders, dark mode backgrounds |
-| **Main BG** | Cream | `#FBF1DC` | Main canvas background, warm paper tones |
-| **Soft Accent** | Clay | `#E3B58A` | Subtle dividers, ticket notches, subtext |
+| **TVK Maroon (`terracotta`)** | Maroon | `#800000` | Primary headers, badges, active states, route bar |
+| **TVK Gold (`turmeric`)** | Gold | `#FFD700` | LED accents, highlights, high-contrast pills on maroon |
+| **Deep Teak (`teak`)** | Deep Maroon-Black | `#2B0000` | Body typography on light canvases |
+| **Warm Cream (`cream`)** | Off-White | `#FDFBF7` | Main light-mode canvas |
+| **Metallic Gold (`clay`)** | Antique Gold | `#D4AF37` | Borders, dashed perforations, subtle dividers |
 
-### Typography
-- **Tamil Headings**: `Noto Serif Tamil` (Weights 500, 700)
-- **Tamil Body**: `Hind Madurai` (Weights 400, 500)
-- **English Headings**: `Fraunces` (Soft, characterful serif)
-- **English Body**: `DM Sans` (Clean, legible sans-serif)
-- **Dot-Matrix Accent**: `Doto` / `DotGothic16` (Bus route boards, stop years, counters)
+### Fonts
+- **Tamil Script (Self-hosted)**: `TAU-Neythal` (`Regular`, `Bold`, `Italic` in `public/fonts/`) scoped to Tamil Unicode (`U+0B80–0BFF`) with `Noto Serif Tamil` and `Hind Madurai` fallbacks.
+- **English & Accents (`next/font/google`)**: `Fraunces`, `Instrument Serif`, `DM Sans`, `Doto`, `DotGothic16`, and `Kavivanar`.
 
 ---
 
-## 🚀 3. Getting Started
+## 🛠 Tech Stack
+
+- **Framework**: Next.js `16.5.0` (App Router) & React `19.3.1`
+- **Language**: TypeScript `5.9.3` (`strict: true`)
+- **Styling**: Tailwind CSS `4.3.5` (`@tailwindcss/postcss`) & CSS custom properties
+- **Motion & Icons**: Framer Motion `15.0.0`, `lucide-react` `1.87.0`
+- **Linting**: ESLint `9.39.5` with `eslint-config-next` `16.5.0` (`core-web-vitals` + `typescript`)
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js `18.x` or `20.x` or higher
-- npm / pnpm / yarn
+- Node.js `20.x` or higher
+- npm
 
-### Installation
+### Installation & Local Development
 ```bash
-# Install dependencies
 npm install
-
-# Run the development server
 npm run dev
-
-# Open in browser:
-# http://localhost:3000
 ```
+The app runs locally at [http://localhost:3001](http://localhost:3001).
 
-### Production Build
+### Linting, Type-Checking & Production Build
 ```bash
+npm run lint
+npx tsc --noEmit
 npm run build
 npm run start
 ```
 
 ---
 
-## 📸 4. How to Replace Images & Media
+## 📁 Project Structure
 
-### 1. Hero Image
-- The current hero image is placed at `/public/hero.jpg`.
-- To update, simply replace `/public/hero.jpg` with Thaniga's high-resolution portrait (recommended 1200x1200px or larger, WebP or JPG).
-- The hero is automatically loaded with Next.js high priority and preloaded in `<head>` for instant LCP performance.
-
-### 2. Gallery Photos
-- Gallery images are located in `/public/gallery/`.
-- Replace the placeholder files:
-  - `service-food.jpg` (Vilayilla Unavagam community kitchen)
-  - `service-milk.jpg` (Nutritious egg & milk distribution)
-  - `service-study.jpg` (Padippagam library & study centre)
-  - `relief-flood.jpg` (Vardah flood relief distribution)
-  - `cadres-meeting.jpg` (Field meeting with grassroots volunteers)
-  - `public-walk.jpg` (Walking with local residents)
-  - `drainage-before.jpg` & `drainage-after.jpg` (Civic before/after case study)
-  - `water-before.jpg` & `water-after.jpg` (Water pipe before/after case study)
-
----
-
-## 🌐 5. How to Edit Bilingual Text (Tamil & English)
-
-All text is centralized in a single typed configuration file:
-👉 **`content/story.ts`**
-
-Each stop has a structured schema:
-```typescript
-{
-  id: "stop-1-egmore",
-  stopNumber: 1,
-  year: "1983",
-  stopName: { ta: "எழும்பூர்", en: "Egmore" },
-  headline: {
-    ta: "1983 · எழும்பூரில் தொடக்கம்",
-    en: "1983 · Humble Beginnings in Egmore",
-  },
-  text: {
-    ta: [
-      "சென்னை எழும்பூரில் 1983 மே 28 அன்று பிறந்தார்.",
-      "பெற்றோர்: திரு. வி. நடராஜன் மற்றும் திருமதி என். குப்பம்மாள்.",
-    ],
-    en: [
-      "Born on 28 May 1983 in Egmore, Chennai.",
-      "Parents: V. Natarajan and N. Kupammal.",
-    ],
-  },
-}
+```text
+app/
+├── api/submit-grievance/route.ts   # POST handler for Google Forms grievance registry
+├── know-kolathur/page.tsx          # Local Kolathur civic guide (Server Component)
+├── kolathur-constituency/page.tsx  # Constituency facts & FAQs (Server Component)
+├── layout.tsx                      # Root layout, Metadata API, next/font, Person JSON-LD
+├── manifest.ts                     # PWA manifest (/manifest.webmanifest)
+├── not-found.tsx                   # Custom 404 route board (Server Component)
+├── page.tsx                        # Main scroll-route landing page
+├── robots.ts                       # /robots.txt
+└── sitemap.ts                      # /sitemap.xml
+components/
+├── chapters/                       # HeroStop, BusStopSign, ChapterStopCard, VictoryPathSection
+├── form/                           # ContactSection (Grievance intake + WhatsApp/Email)
+├── gallery/                        # GallerySection (Filterable field dispatches)
+└── ui/                             # Header, Footer, NextStopStrip, ScrollRouteProgress, ChennaiSceneryStrip
+config/site.ts                      # Site domain, route labels, contact & social links
+content/story.ts                    # Centralized Tamil & English copy, stages & media entries
+lib/                                # LanguageContext, ScrollContext, cn() utility
+public/                             # Fonts (public/fonts/), hero media, story photos & icons
+styles/globals.css                  # Tailwind v4 @import, @theme tokens & custom CSS
 ```
-You can edit the Tamil and English sentences directly. No code changes are required elsewhere.
 
 ---
 
-## ⚙️ 6. Site Configuration & Placeholders
+## 🚢 Deployment
 
-All contact numbers, domain, and external links are configured in:
-👉 **`config/site.ts`**
+### Vercel
+1. Push the repository to GitHub.
+2. Import the project in Vercel (**Framework Preset**: `Next.js`, **Root Directory**: `./`).
+3. Deploy — `npm run build` compiles static pages and the `/api/submit-grievance` serverless route automatically.
 
-| Field | Placeholder | Purpose |
-| :--- | :--- | :--- |
-| `domain` | `https://mtcthaniga.com` | Used for SEO canonical URLs, Open Graph, and XML sitemaps |
-| `whatsappNumber` | `+919840000000` | Target phone for prefilled WhatsApp grievance submissions |
-| `email` | `contact@mtcthaniga.com` | Target email for grievance dispatch and correspondence |
-| `enableOfficialTVKMark` | `false` | Set to `true` **only** if/when official TVK leadership grants clearance |
-| `publishedBy` | `[NAME / ADDRESS]` | Publishing entity information displayed in the footer |
-
----
-
-## 📍 7. Verified Biographical Facts
-
-All biographical facts across all chapters are verified and confirmed authentic:
-1. **Stop 2 (Primary Education)**: Vivekananda School, Corporation School, Janakiraman School (Classes 1–5), Jamalia Higher Secondary School (Classes 6–10).
-2. **Stop 4 (Vijay Rasigar Mandram)**: Joined movement in 1998, 17 years Mandram Thunai Thalaivar, appointed 2020 Pagudhi Thalaivar.
-3. **Stop 5 (MTC Bus Driving Tenure)**: 16 years Perambur depot government bus service before resigning to commit full-time to TVK.
-4. **Stop 6 (TVK Positions)**: Progression through Student Wing District President, District President, to Chennai North West District Secretary, TVK.
-5. **Stop 7 (Flood Relief & Welfare Schemes)**: ₹5,00,000 Vardah cyclone flood relief, Vilayilla Unavagam, nutritious milk & egg distribution, Padippagam study centre.
-6. **Stop 8 (Grassroots Association)**: Cadre teamwork in Kolathur with VS Babu.
-
----
-
-## 🎥 8. 3D Scene Architecture & Scroll-to-Camera Mapping
-
-The 3D world is powered by `@react-three/fiber` and Three.js in `components/scene/BusRouteScene.tsx`:
-1. **CatmullRom Spline**:
-   - A 12-point 3D curve connects the journey from `Z = 10` (Stop 0 Hero) down to `Z = -295` (Final Stop Contact Hub).
-2. **Scroll Synchronization**:
-   - `useScrollRoute()` computes the normalized scroll progress `t` (0.0 to 1.0) across the webpage.
-   - `camera.position` is smoothly interpolated (`lerp`) to `curve.getPointAt(t)`.
-   - `camera.lookAt` looks ahead to `curve.getPointAt(t + 0.05)`.
-   - Desktop cursor movement applies a subtle, non-nauseating parallax offset.
-3. **Dynamic Atmosphere**:
-   - `t < 0.25`: Dawn mist `#E8C5A5` for childhood.
-   - `0.25 <= t < 0.45`: Warm daylight `#F5E6CC` for youth & trade skills.
-   - `0.45 <= t < 0.65`: Night road ambience `#24140B` with glowing headlights for MTC driver years.
-   - `t >= 0.65`: Golden hour radiance `#ECCBA3` for TVK leadership and community welfare.
-4. **Performance Safeguards**:
-   - DPR capped at 1.75 with `AdaptiveDpr`.
-   - Automatically pauses rendering loop (`frameloop="never"`) when the browser tab is hidden (`document.hidden`).
-   - Procedural geometry (low polygon count, zero heavy external `.glb` network downloads).
-
----
-
-## 🚢 9. Deployment Guide
-
-### Deploying to Vercel
-1. Push this repository to GitHub or GitLab.
-2. In the Vercel dashboard, click **"Add New Project"** and import the repository.
-3. Framework Preset: **Next.js**.
-4. Root Directory: `./`.
-5. Click **"Deploy"**.
-
-### Deploying to Netlify
-1. Connect the Git repository in Netlify.
-2. Build command: `npm run build`.
-3. Publish directory: `.next`.
-4. Netlify Next.js Runtime plugin will be automatically detected.
+### Self-Hosted / Node
+```bash
+npm ci
+npm run build
+npm run start
+```

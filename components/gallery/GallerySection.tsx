@@ -44,17 +44,17 @@ export function GallerySection() {
 
         {/* Minimal Category Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-5 sm:mt-7">
-          {[
+          {([
             { id: 'all', label: { ta: 'அனைத்து பதிவுகள்', en: 'All Records' } },
             { id: 'service', label: { ta: 'மக்கள் நலப்பணிகள்', en: 'Welfare Schemes' } },
             { id: 'relief', label: { ta: 'வெள்ள நிவாரணம்', en: 'Flood Relief' } },
             { id: 'cadres', label: { ta: 'களத் தோழமை', en: 'With Cadres' } },
-          ].map((cat) => {
+          ] as const).map((cat) => {
             const isActive = filter === cat.id;
             return (
               <button
                 key={cat.id}
-                onClick={() => setFilter(cat.id as any)}
+                onClick={() => setFilter(cat.id)}
                 className={`px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-turmeric active:scale-95 ${
                   isActive
                     ? 'bg-terracotta text-cream shadow-sm'
@@ -127,7 +127,7 @@ export function GallerySection() {
       {/* End of Archive Dispatch */}
       <div className="mt-8 sm:mt-10 text-center">
         <a
-          href="#stop-11"
+          href="#contact"
           onClick={(e) => {
             e.preventDefault();
             const elem = document.getElementById('contact') || document.querySelector('[data-stop-index="11"]');

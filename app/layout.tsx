@@ -1,10 +1,18 @@
 import type { Metadata, Viewport } from 'next';
-import { Noto_Serif_Tamil, Hind_Madurai, Fraunces, DM_Sans, DotGothic16 } from 'next/font/google';
+import {
+  Noto_Serif_Tamil,
+  Hind_Madurai,
+  Fraunces,
+  DM_Sans,
+  DotGothic16,
+  Doto,
+  Instrument_Serif,
+  Kavivanar,
+} from 'next/font/google';
 import '@/styles/globals.css';
 import { siteConfig } from '@/config/site';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import { ScrollProvider } from '@/lib/ScrollContext';
-import { Preloader } from '@/components/ui/Preloader';
 import { Header } from '@/components/ui/Header';
 import { ScrollRouteProgress } from '@/components/ui/ScrollRouteProgress';
 import { Footer } from '@/components/ui/Footer';
@@ -31,6 +39,14 @@ const fraunces = Fraunces({
   display: 'swap',
 });
 
+const instrumentSerif = Instrument_Serif({
+  weight: '400',
+  style: ['normal', 'italic'],
+  subsets: ['latin'],
+  variable: '--font-instrument-serif',
+  display: 'swap',
+});
+
 const dmSans = DM_Sans({
   weight: ['400', '500', '700'],
   subsets: ['latin'],
@@ -45,8 +61,23 @@ const dotGothic16 = DotGothic16({
   display: 'swap',
 });
 
+const doto = Doto({
+  weight: '700',
+  subsets: ['latin'],
+  variable: '--font-doto',
+  display: 'swap',
+});
+
+const kavivanar = Kavivanar({
+  weight: '400',
+  subsets: ['tamil', 'latin'],
+  variable: '--font-kavivanar',
+  display: 'swap',
+  preload: false,
+});
+
 export const viewport: Viewport = {
-  themeColor: '#C0462B',
+  themeColor: '#800000',
   width: 'device-width',
   initialScale: 1,
 };
@@ -160,21 +191,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${notoSerifTamil.variable} ${hindMadurai.variable} ${fraunces.variable} ${dmSans.variable} ${dotGothic16.variable}`}
+      className={`${notoSerifTamil.variable} ${hindMadurai.variable} ${fraunces.variable} ${instrumentSerif.variable} ${dmSans.variable} ${dotGothic16.variable} ${doto.variable} ${kavivanar.variable}`}
     >
       <head>
         <meta name="name" content="MTC N. Thaniga (MTC N. தணிகா)" />
         <meta name="designation" content="Chennai North West District Secretary, TVK & Makkal Sevagar" />
         <meta name="constituency" content="Kolathur Constituency, Chennai, Tamil Nadu (கொளத்தூர் தொகுதி)" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/TAU-Neythal.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/TAU-Neythal-Bold.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Doto:wght@700&family=Instrument+Serif:ital@0;1&family=Kavivanar&display=swap"
-          rel="stylesheet"
-        />
-        <link rel="preload" href="/hero.jpg" as="image" />
+        <link rel="preload" href="/hero-thaniga.png" as="image" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -183,7 +208,6 @@ export default function RootLayout({
       <body className="min-h-screen bg-cream dark:bg-teak-dark text-teak dark:text-cream selection:bg-turmeric selection:text-teak">
         <LanguageProvider>
           <ScrollProvider>
-            <Preloader />
             <Header />
             <ScrollRouteProgress />
             <main id="main-content" className="relative w-full">

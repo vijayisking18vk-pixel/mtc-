@@ -13,8 +13,7 @@ import {
   HeartPulse, 
   HelpCircle, 
   ArrowRight, 
-  Calendar,
-  AlertCircle
+  Calendar
 } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -496,13 +495,13 @@ export default function KnowKolathurPage() {
               </Link>
             </li>
             <li>
-              <Link href="/#story" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
+              <Link href="/#stop-1-egmore" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
                 <ArrowRight className="w-3.5 h-3.5" />
                 <span>MTC N. Thaniga: Profile and Journey (1983–2026)</span>
               </Link>
             </li>
             <li>
-              <Link href="/#service" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
+              <Link href="/#stop-7-service" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
                 <ArrowRight className="w-3.5 h-3.5" />
                 <span>Vilayilla Unavagam & Muttai Pal Thittam</span>
               </Link>

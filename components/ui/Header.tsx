@@ -41,7 +41,6 @@ export function Header() {
       localStorage.setItem('mtc_theme', 'light');
     } catch {}
     document.documentElement.classList.remove('dark');
-    setIsDarkMode(false);
 
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 25);

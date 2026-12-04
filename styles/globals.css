@@ -1,6 +1,61 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-terracotta: #800000;
+  --color-terracotta-dark: #5A0000;
+  --color-terracotta-light: #A00000;
+
+  --color-turmeric: #FFD700;
+  --color-turmeric-dark: #E6C200;
+  --color-turmeric-light: #FFE44D;
+
+  --color-teak: #2B0000;
+  --color-teak-dark: #180000;
+  --color-teak-light: #420808;
+
+  --color-cream: #FDFBF7;
+  --color-cream-dark: #2A0404;
+  --color-cream-light: #FFFFFF;
+
+  --color-clay: #D4AF37;
+  --color-clay-dark: #B89628;
+  --color-clay-light: #E6C86E;
+
+  --color-tvk-maroon: #800000;
+  --color-tvk-maroon-dark: #5A0000;
+  --color-tvk-maroon-deep: #3D0000;
+  --color-tvk-maroon-light: #9E0000;
+
+  --color-tvk-gold: #FFD700;
+  --color-tvk-gold-dark: #E6C200;
+  --color-tvk-gold-light: #FFE44D;
+  --color-tvk-gold-bright: #FFEA00;
+
+  --shadow-route-glow: 0 0 25px rgba(240, 168, 28, 0.4);
+  --shadow-bus-card: 0 10px 30px -10px rgba(59, 36, 22, 0.15);
+  --shadow-bus-card-dark: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+@theme inline {
+  --font-sans: "TAU-Neythal", var(--font-body-en), system-ui, sans-serif;
+  --font-serif: "TAU-Neythal", var(--font-display-en), serif;
+  --font-mono: "TAU-Neythal", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-displayTa: "TAU-Neythal", var(--font-display-ta), serif;
+  --font-displayEn: "TAU-Neythal", var(--font-instrument-serif), var(--font-display-en), serif;
+  --font-bodyTa: "TAU-Neythal", var(--font-body-ta), sans-serif;
+  --font-bodyEn: "TAU-Neythal", var(--font-body-en), sans-serif;
+  --font-dots: "TAU-Neythal", var(--font-doto), var(--font-dots), monospace;
+  --font-quote: "TAU-Neythal", var(--font-kavivanar), var(--font-display-ta), cursive;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
 
 @font-face {
   font-family: 'TAU-Neythal';

@@ -3,11 +3,10 @@
 import React, { useState, useEffect } from 'react';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useScrollRoute } from '@/lib/ScrollContext';
-import { storyContent } from '@/content/story';
-import { Bus, ChevronRight, ShieldCheck } from 'lucide-react';
+import { ChevronRight, ShieldCheck } from 'lucide-react';
 
 export function NextStopStrip() {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const { activeStopIndex, jumpToStop } = useScrollRoute();
   const [isScrolled, setIsScrolled] = useState(false);
 

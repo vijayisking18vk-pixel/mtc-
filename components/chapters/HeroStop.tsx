@@ -5,15 +5,13 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useScrollRoute } from '@/lib/ScrollContext';
-import { storyContent } from '@/content/story';
-import { siteConfig } from '@/config/site';
 import { ChennaiSceneryStrip } from '@/components/ui/ChennaiSceneryStrip';
 import { Shield } from 'lucide-react';
 
 const VIDEO_START_TIME = 0.2; // Start from 0.2s strictly per user instruction
 
 export function HeroStop() {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
   const { jumpToStop, isReducedMotion } = useScrollRoute();
   const heroRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);

@@ -1,6 +1,15 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+  useSyncExternalStore,
+} from 'react';
+import { useRouter } from 'next/navigation';
 
 interface ScrollContextType {
   progress: number; // 0 to 1
@@ -12,32 +21,40 @@ interface ScrollContextType {
   lenisRef: React.MutableRefObject<null>;
 }
 
+const subscribeToReducedMotion = (callback: () => void) => {
+  if (typeof window === 'undefined' || !window.matchMedia) return () => {};
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  mediaQuery.addEventListener('change', callback);
+  return () => mediaQuery.removeEventListener('change', callback);
+};
+
+const getReducedMotionSnapshot = (): boolean => {
+  try {
+    return typeof window !== 'undefined' && window.matchMedia
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false;
+  } catch {
+    return false;
+  }
+};
+
+const getServerReducedMotionSnapshot = (): boolean => false;
+
 const ScrollContext = createContext<ScrollContextType | undefined>(undefined);
 
 export function ScrollProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [progress, setProgress] = useState<number>(0);
   const [activeStopIndex, setActiveStopIndex] = useState<number>(0);
-  const [isReducedMotion, setIsReducedMotion] = useState<boolean>(false);
-  const [isWebGLSupported, setIsWebGLSupported] = useState<boolean>(false);
+  const isReducedMotion = useSyncExternalStore(
+    subscribeToReducedMotion,
+    getReducedMotionSnapshot,
+    getServerReducedMotionSnapshot
+  );
+  const isWebGLSupported = false;
   const lenisRef = useRef(null);
   const ticking = useRef(false);
   const lastProgress = useRef(0);
-
-  // Check prefers-reduced-motion safely
-  useEffect(() => {
-    try {
-      const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      setIsReducedMotion(mediaQuery.matches);
-
-      const handleChange = (e: MediaQueryListEvent) => {
-        setIsReducedMotion(e.matches);
-      };
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
-    } catch {
-      setIsReducedMotion(false);
-    }
-  }, []);
 
   // Native IntersectionObserver for zero-reflow active stop detection
   useEffect(() => {
@@ -75,7 +92,6 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
           const docHeight = document.documentElement.scrollHeight - window.innerHeight;
           if (docHeight > 0) {
             const current = Math.min(1, Math.max(0, window.scrollY / docHeight));
-            // Only update state if difference is > 1% to avoid redundant React re-renders
             if (Math.abs(current - lastProgress.current) > 0.008 || current === 0 || current === 1) {
               lastProgress.current = current;
               setProgress(current);
@@ -91,44 +107,65 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // 100% Native hardware-accelerated smooth scrolling
-  const jumpToStop = useCallback((stopIndexOrId: number | string) => {
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      if (stopIndexOrId === 0 || stopIndexOrId === 'hero') {
-        window.location.href = '/';
-      } else {
-        const hash = typeof stopIndexOrId === 'number' ? `#stop-${stopIndexOrId}` : `#${stopIndexOrId}`;
-        window.location.href = `/${hash}`;
+  // 100% Native hardware-accelerated smooth scrolling & Next.js SPA cross-route navigation
+  const jumpToStop = useCallback(
+    (stopIndexOrId: number | string) => {
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        if (stopIndexOrId === 0 || stopIndexOrId === 'hero') {
+          router.push('/');
+        } else {
+          const stopHashMap: Record<number, string> = {
+            1: 'stop-1-egmore',
+            2: 'stop-2-school',
+            3: 'stop-3-craftsman',
+            4: 'stop-4-mandram',
+            5: 'stop-5-mtc-driver',
+            6: 'stop-6-tvk-posts',
+            7: 'stop-7-service',
+            8: 'stop-8-cadres',
+            9: 'stop-9-personal',
+            10: 'gallery',
+            11: 'contact',
+          };
+          const hash =
+            typeof stopIndexOrId === 'number'
+              ? `#${stopHashMap[stopIndexOrId] || 'hero'}`
+              : `#${stopIndexOrId}`;
+          router.push(`/${hash}`);
+        }
+        return;
       }
-      return;
-    }
 
-    if (stopIndexOrId === 0 || stopIndexOrId === 'hero') {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      });
-      return;
-    }
+      if (stopIndexOrId === 0 || stopIndexOrId === 'hero') {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth',
+        });
+        return;
+      }
 
-    let targetEl: HTMLElement | null = null;
-    if (typeof stopIndexOrId === 'number') {
-      targetEl = document.querySelector(`[data-stop-index="${stopIndexOrId}"]`);
-    } else {
-      targetEl = document.getElementById(stopIndexOrId) || document.querySelector(`[data-stop-id="${stopIndexOrId}"]`);
-    }
+      let targetEl: HTMLElement | null = null;
+      if (typeof stopIndexOrId === 'number') {
+        targetEl = document.querySelector(`[data-stop-index="${stopIndexOrId}"]`);
+      } else {
+        targetEl =
+          document.getElementById(stopIndexOrId) ||
+          document.querySelector(`[data-stop-id="${stopIndexOrId}"]`);
+      }
 
-    if (targetEl) {
-      const headerOffset = 75;
-      const elementPosition = targetEl.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      if (targetEl) {
+        const headerOffset = 75;
+        const elementPosition = targetEl.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth',
-      });
-    }
-  }, []);
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      }
+    },
+    [router]
+  );
 
   return (
     <ScrollContext.Provider

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from 'react';
 
 export type Language = 'en' | 'ta';
 
@@ -11,49 +11,63 @@ interface LanguageContextType {
   t: (localizedText?: { ta: string; en: string }) => string;
 }
 
+const LANG_STORAGE_KEY = 'mtc_thaniga_lang';
+const LANG_CHANGE_EVENT = 'mtc-lang-change';
+
+const subscribeToLang = (callback: () => void) => {
+  if (typeof window === 'undefined') return () => {};
+  window.addEventListener('storage', callback);
+  window.addEventListener(LANG_CHANGE_EVENT, callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener(LANG_CHANGE_EVENT, callback);
+  };
+};
+
+const getLangSnapshot = (): Language => {
+  try {
+    const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
+    return savedLang === 'ta' ? 'ta' : 'en';
+  } catch {
+    return 'en';
+  }
+};
+
+const getServerLangSnapshot = (): Language => 'en';
+
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // English is primary / default as requested by user
-  const [lang, setLangState] = useState<Language>('en');
+  const lang = useSyncExternalStore(subscribeToLang, getLangSnapshot, getServerLangSnapshot);
 
   useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
+
+  const setLang = useCallback((newLang: Language) => {
     try {
-      const savedLang = localStorage.getItem('mtc_thaniga_lang') as Language | null;
-      if (savedLang === 'en' || savedLang === 'ta') {
-        setLangState(savedLang);
-        document.documentElement.lang = savedLang;
-      } else {
-        setLangState('en');
-        document.documentElement.lang = 'en';
-      }
+      localStorage.setItem(LANG_STORAGE_KEY, newLang);
+      document.documentElement.lang = newLang;
+      window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
     } catch {
       // Storage access may be restricted
     }
   }, []);
 
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    try {
-      localStorage.setItem('mtc_thaniga_lang', newLang);
-      document.documentElement.lang = newLang;
-    } catch {
-      // Storage access may be restricted
-    }
-  };
+  const toggleLang = useCallback(() => {
+    setLang(lang === 'en' ? 'ta' : 'en');
+  }, [lang, setLang]);
 
-  const toggleLang = () => {
-    const nextLang = lang === 'en' ? 'ta' : 'en';
-    setLang(nextLang);
-  };
-
-  const t = (localizedText?: { ta: string; en: string }): string => {
-    if (!localizedText) return '';
-    if (lang === 'en') {
-      return localizedText.en || localizedText.ta || '';
-    }
-    return localizedText.ta || localizedText.en || '';
-  };
+  const t = useCallback(
+    (localizedText?: { ta: string; en: string }): string => {
+      if (!localizedText) return '';
+      if (lang === 'en') {
+        return localizedText.en || localizedText.ta || '';
+      }
+      return localizedText.ta || localizedText.en || '';
+    },
+    [lang]
+  );
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, toggleLang, t }}>
