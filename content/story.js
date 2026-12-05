@@ -1,5 +1,5 @@
 /**
- * MTC N. THANIGA - Story Chapters and Multilingual Content
+ * MTC N. THANIKA - Story Chapters and Multilingual Content
  * 
  * 2D MTC BUS THEME - SHORT, SCANNABLE BUS TICKET DECK
  * - Max 8-word headlines, max 18-word lines
@@ -7,64 +7,12 @@
  * - Strict adherence to verified facts only
  */
 
-export interface TicketChip {
-  label: { ta: string; en: string };
-  icon?: string;
-  badge?: string;
-}
-
-export interface TicketCounter {
-  value: string;
-  suffix?: string;
-  label: { ta: string; en: string };
-}
-
-export interface StoryChapter {
-  id: string;
-  stopNumber: number;
-  stopCode: string;
-  yearOrStop: string;
-  destinationTitle: {
-    ta: string;
-    en: string;
-  };
-  headline: {
-    ta: string;
-    en: string;
-  };
-  shortLine: {
-    ta: string;
-    en: string;
-  };
-  chips?: TicketChip[];
-  counters?: TicketCounter[];
-  moreDetails?: {
-    summary: { ta: string; en: string };
-    items: { ta: string; en: string }[];
-  };
-  timeline?: {
-    stage: string;
-    post: { ta: string; en: string };
-    jurisdiction?: { ta: string; en: string };
-  }[];
-  films?: {
-    title: { ta: string; en: string };
-    tag: { ta: string; en: string };
-  }[];
-  images?: {
-    src: string;
-    alt: { ta: string; en: string };
-    caption?: { ta: string; en: string };
-    objectPosition?: string;
-  }[];
-}
-
 export const storyContent = {
   header: {
     routeNumber: "MTC",
     taglinePrimary: {
       ta: "மக்கள் பாதையில் தணிகா",
-      en: "Thaniga on the People's Path",
+      en: "Thanika on the People's Path",
     },
     taglineAlternate1: {
       ta: "உங்கள் பிரச்சனை, என் பொறுப்பு",
@@ -270,11 +218,11 @@ export const storyContent = {
           src: "/story/driver-bus-46.jpg",
           alt: {
             ta: "MTC தடம் 46 அரசுப் பேருந்துடன் ஓட்டுநர் சீருடையில் தணிகா",
-            en: "Thaniga in driver uniform with MTC Route 46 city bus",
+            en: "Thanika in driver uniform with MTC Route 46 city bus",
           },
           caption: {
             ta: "MTC தடம் 46 (திரு.வி.க. நகர்) அரசுப் பேருந்துடன் ஓட்டுநர் சீருடையில்",
-            en: "Perambur Depot MTC Route 46 — Thaniga in driver uniform",
+            en: "Perambur Depot MTC Route 46 — Thanika in driver uniform",
           },
         },
       ],
@@ -527,7 +475,7 @@ export const storyContent = {
         },
       ],
     },
-  ] as StoryChapter[],
+  ],
 
   contactForm: {
     terminalHeader: {
@@ -739,13 +687,13 @@ export const storyContent = {
         src: "/story/thaniga-with-thalapathy-vijay.jpg",
         alt: {
           ta: "தளபதி விஜய் அவர்களுடன் MTC N. தணிகா",
-          en: "MTC N. Thaniga standing alongside TVK President Thalapathy Vijay",
+          en: "MTC N. Thanika standing alongside TVK President Thalapathy Vijay",
         },
         tag: { ta: "தோழமையும் பாசமும்", en: "Brotherhood & Fellowship" },
         title: { ta: "தளபதியின் பாசமிகு தோழமை", en: "Fellowship with Thalapathy" },
         caption: {
           ta: "அடிமட்டத்திலிருந்து உழைத்த களப்பணியாளருக்கு தளபதி விஜய் அவர்கள் தோளோடு தோள் நின்று தந்த ஆதரவும் பாசமிகு தோழமையும்.",
-          en: "A bond forged in selfless grassroots labour: Thalapathy Vijay standing shoulder-to-shoulder with MTC Thaniga.",
+          en: "A bond forged in selfless grassroots labour: Thalapathy Vijay standing shoulder-to-shoulder with MTC Thanika.",
         },
       },
       {
@@ -769,7 +717,7 @@ export const storyContent = {
     },
     leader: {
       ta: "MTC N. தணிகா — சென்னை வடமேற்கு மாவட்டச் செயலாளர், த.வெ.க.",
-      en: "MTC N. Thaniga — Chennai North West District Secretary, TVK",
+      en: "MTC N. Thanika — Chennai North West District Secretary, TVK",
     },
   },
 };

@@ -1,10 +1,8 @@
-import { MetadataRoute } from 'next';
-
-export default function manifest(): MetadataRoute.Manifest {
+export default function manifest() {
   return {
-    name: 'MTC N. Thaniga | Chennai North West District Secretary, TVK',
-    short_name: 'MTC Thaniga',
-    description: 'Official website of MTC N. Thaniga (MTC N. தணிகா) — Chennai North West District Secretary, Tamilaga Vettri Kazhagam (TVK), Kolathur Constituency.',
+    name: 'MTC N. Thanika | Chennai North West District Secretary, TVK',
+    short_name: 'MTC Thanika',
+    description: 'Official website of MTC N. Thanika (MTC N. தணிகா) — Chennai North West District Secretary, Tamilaga Vettri Kazhagam (TVK), Kolathur Constituency.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FFFDF9',

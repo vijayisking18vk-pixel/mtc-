@@ -18,14 +18,14 @@ export function ContactSection() {
     message: '',
   });
 
-  const [errors, setErrors] = useState<Record<string, string>>({});
-  const [submittedStatus, setSubmittedStatus] = useState<string | null>(null);
+  const [errors, setErrors] = useState({});
+  const [submittedStatus, setSubmittedStatus] = useState(null);
   const [isInputFocused, setIsInputFocused] = useState(false);
   const [isStamped, setIsStamped] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const validate = () => {
-    const errs: Record<string, string> = {};
+    const errs = {};
     if (!formData.name.trim()) {
       errs.name = t(f.fields.validation.nameRequired);
     }
@@ -46,11 +46,11 @@ export function ContactSection() {
     if (lang === 'ta') {
       return `வணக்கம் தணிகா அண்ணன் அவர்களுக்கு,\n\nகொளத்தூர் தொகுதி மக்கள் குறைதீர்ப்பு கோரிக்கை:\n\n• பெயர்: ${formData.name}\n• பகுதி / தெரு: ${formData.area}\n• பிரச்சனை வகை: ${issueLabel}\n• விவரம்: ${formData.message}\n\nநன்றி.`;
     } else {
-      return `Respected MTC N. Thaniga,\n\nCivic Grievance from Kolathur Resident:\n\n• Name: ${formData.name}\n• Area / Street: ${formData.area}\n• Issue Type: ${issueLabel}\n• Details: ${formData.message}\n\nThank you.`;
+      return `Respected MTC N. Thanika,\n\nCivic Grievance from Kolathur Resident:\n\n• Name: ${formData.name}\n• Area / Street: ${formData.area}\n• Issue Type: ${issueLabel}\n• Details: ${formData.message}\n\nThank you.`;
     }
   };
 
-  const saveToGoogleForms = async (channel: string = 'web') => {
+  const saveToGoogleForms = async (channel = 'web') => {
     try {
       setIsSubmitting(true);
       await fetch('/api/submit-grievance', {
@@ -68,7 +68,7 @@ export function ContactSection() {
     }
   };
 
-  const handleDirectSubmit = async (e: React.FormEvent) => {
+  const handleDirectSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
@@ -81,7 +81,7 @@ export function ContactSection() {
     );
   };
 
-  const handleSendWhatsApp = async (e: React.FormEvent) => {
+  const handleSendWhatsApp = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
@@ -103,7 +103,7 @@ export function ContactSection() {
     }, 600);
   };
 
-  const handleSendEmail = async (e: React.FormEvent) => {
+  const handleSendEmail = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
@@ -421,7 +421,7 @@ export function ContactSection() {
       {/* Official Bottom Footer Note & Back to Top */}
       <footer className="mt-12 text-center text-xs font-mono text-clay/70 dark:text-clay/60 border-t border-clay/20 pt-8 pb-4">
         <p className="font-bold text-teak/80 dark:text-cream/80">
-          MTC N. THANIGA (MTC N. தணிகா)
+          MTC N. THANIKA (MTC N. தணிகா)
         </p>
         <p className="text-[11px] text-clay/80 mt-1">
           {lang === 'ta'

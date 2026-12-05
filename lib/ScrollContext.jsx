@@ -11,24 +11,14 @@ import React, {
 } from 'react';
 import { useRouter } from 'next/navigation';
 
-interface ScrollContextType {
-  progress: number; // 0 to 1
-  activeStopIndex: number;
-  totalStops: number;
-  isReducedMotion: boolean;
-  isWebGLSupported: boolean;
-  jumpToStop: (stopIndexOrId: number | string) => void;
-  lenisRef: React.MutableRefObject<null>;
-}
-
-const subscribeToReducedMotion = (callback: () => void) => {
+const subscribeToReducedMotion = (callback) => {
   if (typeof window === 'undefined' || !window.matchMedia) return () => {};
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   mediaQuery.addEventListener('change', callback);
   return () => mediaQuery.removeEventListener('change', callback);
 };
 
-const getReducedMotionSnapshot = (): boolean => {
+const getReducedMotionSnapshot = () => {
   try {
     return typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,14 +28,14 @@ const getReducedMotionSnapshot = (): boolean => {
   }
 };
 
-const getServerReducedMotionSnapshot = (): boolean => false;
+const getServerReducedMotionSnapshot = () => false;
 
-const ScrollContext = createContext<ScrollContextType | undefined>(undefined);
+const ScrollContext = createContext(undefined);
 
-export function ScrollProvider({ children }: { children: React.ReactNode }) {
+export function ScrollProvider({ children }) {
   const router = useRouter();
-  const [progress, setProgress] = useState<number>(0);
-  const [activeStopIndex, setActiveStopIndex] = useState<number>(0);
+  const [progress, setProgress] = useState(0);
+  const [activeStopIndex, setActiveStopIndex] = useState(0);
   const isReducedMotion = useSyncExternalStore(
     subscribeToReducedMotion,
     getReducedMotionSnapshot,
@@ -58,7 +48,7 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
 
   // Native IntersectionObserver for zero-reflow active stop detection
   useEffect(() => {
-    const stopElements = document.querySelectorAll<HTMLElement>('[data-stop-index]');
+    const stopElements = document.querySelectorAll('[data-stop-index]');
     if (!stopElements.length) return;
 
     const observer = new IntersectionObserver(
@@ -109,12 +99,12 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
 
   // 100% Native hardware-accelerated smooth scrolling & Next.js SPA cross-route navigation
   const jumpToStop = useCallback(
-    (stopIndexOrId: number | string) => {
+    (stopIndexOrId) => {
       if (typeof window !== 'undefined' && window.location.pathname !== '/') {
         if (stopIndexOrId === 0 || stopIndexOrId === 'hero') {
           router.push('/');
         } else {
-          const stopHashMap: Record<number, string> = {
+          const stopHashMap = {
             1: 'stop-1-egmore',
             2: 'stop-2-school',
             3: 'stop-3-craftsman',
@@ -144,7 +134,7 @@ export function ScrollProvider({ children }: { children: React.ReactNode }) {
         return;
       }
 
-      let targetEl: HTMLElement | null = null;
+      let targetEl = null;
       if (typeof stopIndexOrId === 'number') {
         targetEl = document.querySelector(`[data-stop-index="${stopIndexOrId}"]`);
       } else {

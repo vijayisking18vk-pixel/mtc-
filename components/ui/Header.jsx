@@ -65,7 +65,7 @@ export function Header() {
     }
   };
 
-  const navItems: Array<{ label: { ta: string; en: string }; stop: number | string }> = [
+  const navItems = [
     { label: { ta: "பயணப் பாதை", en: "Story" }, stop: 1 },
     { label: { ta: "மக்கள் சேவை", en: "Service" }, stop: 7 },
     { label: { ta: "வெற்றிப் பயணம்", en: "Victory Path" }, stop: "victory-path" },
@@ -73,7 +73,7 @@ export function Header() {
     { label: { ta: "தொடர்பு", en: "Contact" }, stop: 11 },
   ];
 
-  const handleNavClick = (stopNumber: number | string) => {
+  const handleNavClick = (stopNumber) => {
     setMobileMenuOpen(false);
     jumpToStop(stopNumber);
   };
@@ -156,7 +156,7 @@ export function Header() {
             <div className="relative h-7 w-32 sm:h-8 sm:w-36 lg:h-9 lg:w-40 transition-transform group-hover:scale-105">
               <Image
                 src="/logo.svg"
-                alt="MTC N. Thaniga Logo"
+                alt="MTC N. Thanika Logo"
                 fill
                 className="object-contain object-left"
                 priority

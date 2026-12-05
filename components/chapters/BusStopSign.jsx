@@ -4,16 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/lib/LanguageContext';
 
-interface BusStopSignProps {
-  stopNumber: number;
-  yearOrStop: string;
-  destinationTitle: {
-    ta: string;
-    en: string;
-  };
-}
-
-export function BusStopSign({ stopNumber, yearOrStop, destinationTitle }: BusStopSignProps) {
+export function BusStopSign({ stopNumber, yearOrStop, destinationTitle }) {
   const { lang, t } = useLanguage();
 
   return (

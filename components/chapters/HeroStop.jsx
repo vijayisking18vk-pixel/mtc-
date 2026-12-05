@@ -13,8 +13,8 @@ const VIDEO_START_TIME = 0.2; // Start from 0.2s strictly per user instruction
 export function HeroStop() {
   const { lang } = useLanguage();
   const { jumpToStop, isReducedMotion } = useScrollRoute();
-  const heroRef = useRef<HTMLElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const heroRef = useRef(null);
+  const videoRef = useRef(null);
 
   const targetTimeRef = useRef(VIDEO_START_TIME);
   const currentTimeRef = useRef(VIDEO_START_TIME);
@@ -37,7 +37,7 @@ export function HeroStop() {
       // Safe fallback
     }
 
-    let rafId: number | null = null;
+    let rafId = null;
     let isRunning = true;
     let lastSeekTime = 0;
 
@@ -50,7 +50,7 @@ export function HeroStop() {
     });
 
     // Continuous LERP smoothing loop with iOS AVPlayer seek-lock prevention
-    const smoothLoop = (now: number) => {
+    const smoothLoop = (now) => {
       if (!isRunning) return;
 
       if (video && video.readyState >= 2 && !video.seeking) {
@@ -103,7 +103,7 @@ export function HeroStop() {
       id="hero"
       data-stop-index="0"
       className="relative w-full h-[270vh] sm:h-[290vh] bg-cream text-teak"
-      aria-label="Introduction - MTC N. Thaniga"
+      aria-label="Introduction - MTC N. Thanika"
     >
       {/* Pinned Viewport Container (Sticky until scroll animation completes and runway ends) */}
       <div className="sticky top-0 w-full h-screen max-h-[100svh] overflow-hidden flex flex-col justify-between items-center px-4 sm:px-6 pt-12 sm:pt-20 pb-4 sm:pb-10 bg-cream">
@@ -177,7 +177,7 @@ export function HeroStop() {
                   </span>
                 ) : (
                   <span className="font-displayEn text-2xl sm:text-4xl lg:text-5xl font-black text-terracotta tracking-tight block">
-                    MTC N. THANIGA
+                    MTC N. THANIKA
                   </span>
                 )}
               </h1>
@@ -213,7 +213,7 @@ export function HeroStop() {
               </button>
             </div>
 
-            {/* B. Right Block: Frameless Transparent Portrait of Thaniga (Seamlessly blends into background) */}
+            {/* B. Right Block: Frameless Transparent Portrait of Thanika (Seamlessly blends into background) */}
             <div className="w-full md:w-5/12 flex flex-col justify-center items-center md:items-end relative mt-1 sm:mt-2 md:mt-0">
               {/* Soft warm TVK Gold ambient radial glow behind the silhouette */}
               <div 
@@ -224,7 +224,7 @@ export function HeroStop() {
               <div className="relative w-[195px] sm:w-[235px] md:w-[280px] lg:w-[325px] aspect-[462/460] transition-transform duration-300 hover:scale-[1.02]">
                 <Image
                   src="/hero-thaniga.png"
-                  alt="MTC N. Thaniga - Chennai North West District Secretary, TVK"
+                  alt="MTC N. Thanika - Chennai North West District Secretary, TVK"
                   fill
                   priority
                   sizes="(max-width: 640px) 195px, (max-width: 768px) 280px, 325px"

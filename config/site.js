@@ -1,15 +1,15 @@
 /**
- * MTC N. THANIGA - Site Configuration & Placeholders
+ * MTC N. THANIKA - Site Configuration & Placeholders
  * Single config file listing every placeholder.
  */
 
 export const siteConfig = {
   // Domain
-  domain: "https://mtcthaniga.com", // Replace with your production domain (e.g. https://mtcthaniga.in)
+  domain: "https://mtcthanika.com", // Replace with your production domain (e.g. https://mtcthanika.in)
 
   // Identity & Title
   name: {
-    en: "MTC N. THANIGA",
+    en: "MTC N. THANIKA",
     ta: "MTC N. தணிகா",
   },
   role: {
@@ -38,7 +38,7 @@ export const siteConfig = {
 
   // Contact Channels
   whatsappNumber: "+919840000000", // Placeholder [WHATSAPP_NUMBER]
-  email: "contact@mtcthaniga.com", // Placeholder [EMAIL]
+  email: "contact@mtcthanika.com", // Placeholder [EMAIL]
   phone: "+919840000000",
 
   // Office Location
@@ -49,10 +49,10 @@ export const siteConfig = {
 
   // Social Links
   socialLinks: {
-    twitter: "https://twitter.com/placeholder_thaniga",
-    facebook: "https://facebook.com/placeholder_thaniga",
-    instagram: "https://instagram.com/placeholder_thaniga",
-    youtube: "https://youtube.com/placeholder_thaniga",
+    twitter: "https://twitter.com/placeholder_thanika",
+    facebook: "https://facebook.com/placeholder_thanika",
+    instagram: "https://instagram.com/placeholder_thanika",
+    youtube: "https://youtube.com/placeholder_thanika",
   },
 
   // Official Party Mark Slot
@@ -62,14 +62,12 @@ export const siteConfig = {
 
   // Footer publishing info
   publishedBy: {
-    en: "Published by Office of MTC N. Thaniga, Chennai North West - [ADDRESS AS REQUIRED]",
+    en: "Published by Office of MTC N. Thanika, Chennai North West - [ADDRESS AS REQUIRED]",
     ta: "வெளியீடு: MTC N. தணிகா அலுவலகம், சென்னை வடமேற்கு",
   },
-  copyright: "© 2026 MTC N. Thaniga. All rights reserved.",
+  copyright: "© 2026 MTC N. Thanika. All rights reserved.",
   safetyPlate: {
     en: "Let us travel safely on the people's path",
     ta: "பாதுகாப்பாகப் பயணிப்போம் — மக்கள் பாதையில் தணிகா",
   },
-} as const;
-
-export type SiteConfig = typeof siteConfig;
+};

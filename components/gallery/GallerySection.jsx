@@ -7,13 +7,13 @@ import { FileText, MapPin, Tag } from 'lucide-react';
 
 export function GallerySection() {
   const { lang, t } = useLanguage();
-  const [filter, setFilter] = useState<'all' | 'service' | 'relief' | 'cadres'>('all');
+  const [filter, setFilter] = useState('all');
 
   const filteredItems = storyContent.galleryData.filter(
     (item) => filter === 'all' || item.category === filter
   );
 
-  const categoryLabels: Record<string, { ta: string; en: string }> = {
+  const categoryLabels = {
     service: { ta: 'மக்கள் நலப்பணி', en: 'Welfare Scheme' },
     relief: { ta: 'பேரிடர் நிவாரணம்', en: 'Disaster Relief' },
     cadres: { ta: 'களத் தோழமை', en: 'Cadre Initiative' },
@@ -44,12 +44,12 @@ export function GallerySection() {
 
         {/* Minimal Category Filter Tabs */}
         <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mt-5 sm:mt-7">
-          {([
+          {[
             { id: 'all', label: { ta: 'அனைத்து பதிவுகள்', en: 'All Records' } },
             { id: 'service', label: { ta: 'மக்கள் நலப்பணிகள்', en: 'Welfare Schemes' } },
             { id: 'relief', label: { ta: 'வெள்ள நிவாரணம்', en: 'Flood Relief' } },
             { id: 'cadres', label: { ta: 'களத் தோழமை', en: 'With Cadres' } },
-          ] as const).map((cat) => {
+          ].map((cat) => {
             const isActive = filter === cat.id;
             return (
               <button

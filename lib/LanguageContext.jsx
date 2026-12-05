@@ -2,19 +2,10 @@
 
 import React, { createContext, useContext, useEffect, useCallback, useSyncExternalStore } from 'react';
 
-export type Language = 'en' | 'ta';
-
-interface LanguageContextType {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  toggleLang: () => void;
-  t: (localizedText?: { ta: string; en: string }) => string;
-}
-
 const LANG_STORAGE_KEY = 'mtc_thaniga_lang';
 const LANG_CHANGE_EVENT = 'mtc-lang-change';
 
-const subscribeToLang = (callback: () => void) => {
+const subscribeToLang = (callback) => {
   if (typeof window === 'undefined') return () => {};
   window.addEventListener('storage', callback);
   window.addEventListener(LANG_CHANGE_EVENT, callback);
@@ -24,7 +15,7 @@ const subscribeToLang = (callback: () => void) => {
   };
 };
 
-const getLangSnapshot = (): Language => {
+const getLangSnapshot = () => {
   try {
     const savedLang = localStorage.getItem(LANG_STORAGE_KEY);
     return savedLang === 'ta' ? 'ta' : 'en';
@@ -33,18 +24,18 @@ const getLangSnapshot = (): Language => {
   }
 };
 
-const getServerLangSnapshot = (): Language => 'en';
+const getServerLangSnapshot = () => 'en';
 
-const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
+const LanguageContext = createContext(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+export function LanguageProvider({ children }) {
   const lang = useSyncExternalStore(subscribeToLang, getLangSnapshot, getServerLangSnapshot);
 
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
-  const setLang = useCallback((newLang: Language) => {
+  const setLang = useCallback((newLang) => {
     try {
       localStorage.setItem(LANG_STORAGE_KEY, newLang);
       document.documentElement.lang = newLang;
@@ -59,7 +50,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   }, [lang, setLang]);
 
   const t = useCallback(
-    (localizedText?: { ta: string; en: string }): string => {
+    (localizedText) => {
       if (!localizedText) return '';
       if (lang === 'en') {
         return localizedText.en || localizedText.ta || '';

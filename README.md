@@ -1,15 +1,15 @@
-# MTC N. THANIGA (MTC N. தணிகா) — Official Portfolio & Civic Route
+# MTC N. THANIKA (MTC N. தணிகா) — Official Portfolio & Civic Route
 
 > **"மக்களை விட்டு ஒருபோதும் பிரியாமல், மக்களோடு மக்களாக வளர்ந்த எளிய உழைப்பாளி."**  
 > *"An ordinary working man who became a leader without ever leaving the people."*
 
-Official bilingual (Tamil & English) Next.js App Router portfolio and Kolathur civic resource for **MTC N. Thaniga**, Chennai North West District Secretary of Tamilaga Vettri Kazhagam (TVK).
+Official bilingual (Tamil & English) JavaScript Next.js App Router portfolio and Kolathur civic resource for **MTC N. Thanika**, Chennai North West District Secretary of Tamilaga Vettri Kazhagam (TVK).
 
 ---
 
 ## 🚌 Concept & Architecture
 
-Built around MTC N. Thaniga's 16-year journey as an MTC city bus driver (`Perambur Depot · Route 46`) stepping into full-time public service in Kolathur:
+Built around MTC N. Thanika's 16-year journey as an MTC city bus driver (`Perambur Depot · Route 46`) stepping into full-time public service in Kolathur:
 - **Scroll-Driven Bus Journey (`/`)**: Scroll-pinned HTML5 bus-route windscreen (`HeroStop`), 9 milestone paper bus-ticket chapters (`Stops 1–9`), *The Victory Path Continues with Thalapathy* (`#victory-path`), Ground Archives (`#gallery`), and the Grievance Hub (`#contact`).
 - **Civic & Electoral Dossiers**:
   - `/kolathur-constituency` — Kolathur assembly constituency facts, 2026 result, by-election status, and `FAQPage` + `Person` JSON-LD.
@@ -36,11 +36,10 @@ Built around MTC N. Thaniga's 16-year journey as an MTC city bus driver (`Peramb
 
 ## 🛠 Tech Stack
 
-- **Framework**: Next.js `16.5.0` (App Router) & React `19.3.1`
-- **Language**: TypeScript `5.9.3` (`strict: true`)
+- **Framework**: Next.js `16.5.0` (App Router) & React `19.3.1` (JavaScript / JSX)
 - **Styling**: Tailwind CSS `4.3.5` (`@tailwindcss/postcss`) & CSS custom properties
 - **Motion & Icons**: Framer Motion `15.0.0`, `lucide-react` `1.87.0`
-- **Linting**: ESLint `9.39.5` with `eslint-config-next` `16.5.0` (`core-web-vitals` + `typescript`)
+- **Linting**: ESLint `9.39.5` with `eslint-config-next` `16.5.0` (`core-web-vitals`)
 
 ---
 
@@ -57,10 +56,9 @@ npm run dev
 ```
 The app runs locally at [http://localhost:3001](http://localhost:3001).
 
-### Linting, Type-Checking & Production Build
+### Linting & Production Build
 ```bash
 npm run lint
-npx tsc --noEmit
 npm run build
 npm run start
 ```
@@ -71,22 +69,22 @@ npm run start
 
 ```text
 app/
-├── api/submit-grievance/route.ts   # POST handler for Google Forms grievance registry
-├── know-kolathur/page.tsx          # Local Kolathur civic guide (Server Component)
-├── kolathur-constituency/page.tsx  # Constituency facts & FAQs (Server Component)
-├── layout.tsx                      # Root layout, Metadata API, next/font, Person JSON-LD
-├── manifest.ts                     # PWA manifest (/manifest.webmanifest)
-├── not-found.tsx                   # Custom 404 route board (Server Component)
-├── page.tsx                        # Main scroll-route landing page
-├── robots.ts                       # /robots.txt
-└── sitemap.ts                      # /sitemap.xml
+├── api/submit-grievance/route.js   # POST handler for Google Forms grievance registry
+├── know-kolathur/page.jsx          # Local Kolathur civic guide (Server Component)
+├── kolathur-constituency/page.jsx  # Constituency facts & FAQs (Server Component)
+├── layout.jsx                      # Root layout, Metadata API, next/font, Person JSON-LD
+├── manifest.js                     # PWA manifest (/manifest.webmanifest)
+├── not-found.jsx                   # Custom 404 route board (Server Component)
+├── page.jsx                        # Main scroll-route landing page
+├── robots.js                       # /robots.txt
+└── sitemap.js                      # /sitemap.xml
 components/
 ├── chapters/                       # HeroStop, BusStopSign, ChapterStopCard, VictoryPathSection
 ├── form/                           # ContactSection (Grievance intake + WhatsApp/Email)
 ├── gallery/                        # GallerySection (Filterable field dispatches)
 └── ui/                             # Header, Footer, NextStopStrip, ScrollRouteProgress, ChennaiSceneryStrip
-config/site.ts                      # Site domain, route labels, contact & social links
-content/story.ts                    # Centralized Tamil & English copy, stages & media entries
+config/site.js                      # Site domain, route labels, contact & social links
+content/story.js                    # Centralized Tamil & English copy, stages & media entries
 lib/                                # LanguageContext, ScrollContext, cn() utility
 public/                             # Fonts (public/fonts/), hero media, story photos & icons
 styles/globals.css                  # Tailwind v4 @import, @theme tokens & custom CSS

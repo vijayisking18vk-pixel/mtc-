@@ -1,19 +1,11 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 
 const GOOGLE_FORM_VIEW_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc73Gs6kWRiOQ1XYvRJR8LHIoMogXxR08CfPZsoWWCF7tWjdA/viewform';
 const GOOGLE_FORM_RESPONSE_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSc73Gs6kWRiOQ1XYvRJR8LHIoMogXxR08CfPZsoWWCF7tWjdA/formResponse';
 
-interface GrievancePayload {
-  name: string;
-  area: string;
-  issueType: string;
-  message: string;
-  channel?: string;
-}
-
-export async function POST(req: NextRequest) {
+export async function POST(req) {
   try {
-    const body: GrievancePayload = await req.json();
+    const body = await req.json();
     const { name, area, issueType, message, channel = 'web' } = body;
 
     if (!name || !area || !message) {
@@ -26,7 +18,7 @@ export async function POST(req: NextRequest) {
     const formattedSummary = `[${channel.toUpperCase()}] பெயர்: ${name} | பகுதி: ${area} | பிரச்சனை: ${issueType} | விவரம்: ${message}`;
 
     // 1. Fetch live Google Form structure to dynamically discover entry IDs
-    const entryMap: Record<string, string> = {};
+    const entryMap = {};
     try {
       const res = await fetch(GOOGLE_FORM_VIEW_URL, {
         headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' },
@@ -35,10 +27,8 @@ export async function POST(req: NextRequest) {
       const html = await res.text();
       const match = html.match(/FB_PUBLIC_LOAD_DATA_\s*=\s*([\s\S]*?);<\/script>/);
       if (match) {
-        type FormQuestionMeta = [string, Array<[string, ...unknown[]]>?];
-        type FormItemTuple = [unknown, string?, unknown?, number?, FormQuestionMeta[]?];
-        const parsed = JSON.parse(match[1]) as [unknown, [unknown, FormItemTuple[]?]?];
-        const items: FormItemTuple[] = parsed?.[1]?.[1] || [];
+        const parsed = JSON.parse(match[1]);
+        const items = parsed?.[1]?.[1] || [];
 
         items.forEach((item) => {
           const title = (item?.[1] || '').toLowerCase().trim();
@@ -113,7 +103,7 @@ export async function POST(req: NextRequest) {
       message: 'Grievance recorded successfully in Google Form registry',
       googleStatus: postRes.status,
     });
-  } catch (err: unknown) {
+  } catch (err) {
     console.error('Error submitting grievance to Google Form:', err);
     const errorMessage = err instanceof Error ? err.message : 'Internal error';
     return NextResponse.json(

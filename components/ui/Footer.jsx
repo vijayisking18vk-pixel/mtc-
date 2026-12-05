@@ -21,7 +21,7 @@ export function Footer() {
             <div className="relative h-10 w-44 sm:h-12 sm:w-52">
               <Image
                 src="/logo.svg"
-                alt="MTC N. Thaniga Logo"
+                alt="MTC N. Thanika Logo"
                 fill
                 className="object-contain object-left"
               />

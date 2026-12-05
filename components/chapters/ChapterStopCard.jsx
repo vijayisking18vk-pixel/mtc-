@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
-import { StoryChapter } from '@/content/story';
 import { useLanguage } from '@/lib/LanguageContext';
 import { useScrollRoute } from '@/lib/ScrollContext';
 import { BusStopSign } from './BusStopSign';
@@ -28,14 +27,14 @@ import {
   X
 } from 'lucide-react';
 
-export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
+export function ChapterStopCard({ chapter }) {
   const { lang, t } = useLanguage();
   const { activeStopIndex } = useScrollRoute();
   const [isExpanded, setIsExpanded] = useState(false);
-  const [activePhoto, setActivePhoto] = useState<{ src: string; alt: string; caption?: string } | null>(null);
+  const [activePhoto, setActivePhoto] = useState(null);
   const isActive = activeStopIndex === chapter.stopNumber;
 
-  const renderChipIcon = (iconName?: string) => {
+  const renderChipIcon = (iconName) => {
     switch (iconName) {
       case 'calendar':
         return <Calendar className="w-3.5 h-3.5 text-turmeric shrink-0" />;
@@ -356,7 +355,7 @@ export function ChapterStopCard({ chapter }: { chapter: StoryChapter }) {
             <span>{lang === 'ta' ? 'மக்கள் தடம் · கொளத்தூர்' : 'MTC · KOLATHUR'}</span>
           </div>
           <span className="text-terracotta dark:text-turmeric font-bold truncate">
-            {lang === 'ta' ? 'MTC N. தணிகா' : 'MTC N. THANIGA'}
+            {lang === 'ta' ? 'MTC N. தணிகா' : 'MTC N. THANIKA'}
           </span>
         </div>
       </article>

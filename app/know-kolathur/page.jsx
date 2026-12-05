@@ -1,5 +1,4 @@
 import React from 'react';
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { 
@@ -16,7 +15,7 @@ import {
   Calendar
 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Know Kolathur: Pincode, Police, Fish Market and More',
   description:
     'A local guide to Kolathur, Chennai: pincode 600099, ornamental fish market, hospital, schools, police, RTO and more, with sources.',
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
     'kolathur fish market',
     'ornamental fish Kolathur',
     'Kolathur RTO TN 05',
-    'MTC N. Thaniga',
+    'MTC N. Thanika',
   ],
   alternates: {
     canonical: `${siteConfig.domain}/know-kolathur`,
@@ -152,7 +151,7 @@ export default function KnowKolathurPage() {
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'MTC N. Thaniga',
+    name: 'MTC N. Thanika',
     alternateName: 'MTC N. தணிகா',
     jobTitle: 'Chennai North West District Secretary, TVK',
     affiliation: {
@@ -415,14 +414,14 @@ export default function KnowKolathurPage() {
             Report a local problem
           </h2>
           <p className="text-sm sm:text-base text-teak/80 dark:text-cream/80 font-bodyTa leading-relaxed">
-            If something in your street needs attention, such as drainage, water supply or lighting, you can send it through the contact form on this site. It opens a direct grievance submission to <strong>MTC N. Thaniga</strong>&apos;s office with your name, street and photo, so the issue can be noticed and followed up on the ground.
+            If something in your street needs attention, such as drainage, water supply or lighting, you can send it through the contact form on this site. It opens a direct grievance submission to <strong>MTC N. Thanika</strong>&apos;s office with your name, street and photo, so the issue can be noticed and followed up on the ground.
           </p>
           <div className="pt-2">
             <Link
               href="/#contact"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terracotta text-cream font-mono text-xs font-bold shadow hover:bg-terracotta-dark transition-all"
             >
-              <span>Submit a Problem / Grievance to MTC N. Thaniga&apos;s Desk</span>
+              <span>Submit a Problem / Grievance to MTC N. Thanika&apos;s Desk</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -497,7 +496,7 @@ export default function KnowKolathurPage() {
             <li>
               <Link href="/#stop-1-egmore" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
                 <ArrowRight className="w-3.5 h-3.5" />
-                <span>MTC N. Thaniga: Profile and Journey (1983–2026)</span>
+                <span>MTC N. Thanika: Profile and Journey (1983–2026)</span>
               </Link>
             </li>
             <li>

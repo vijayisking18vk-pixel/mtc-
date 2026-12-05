@@ -1,5 +1,4 @@
 import React from 'react';
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { siteConfig } from '@/config/site';
 import { 
@@ -11,7 +10,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata = {
   title: 'Kolathur Constituency: MLA, 2026 Result and Next Candidate',
   description:
     'Kolathur assembly constituency in Chennai: 2026 result, the late MLA V.S. Babu, by-election status and who may contest next.',
@@ -23,7 +22,7 @@ export const metadata: Metadata = {
     'kolathur candidates 2026',
     'mk stalin constituency 2026',
     'Kolthur',
-    'MTC N. Thaniga',
+    'MTC N. Thanika',
     'TVK Kolathur',
     'Chennai by-election',
   ],
@@ -104,15 +103,15 @@ export default function KolathurConstituencyPage() {
         name: 'Who is the next MLA candidate for Kolathur constituency?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: "No party has officially announced a candidate yet. Each party selects its own candidate after the by-election is notified. MTC N. Thaniga, TVK's Chennai North West District Secretary, is one of the local TVK leaders known for ground-level work in the area, but he has not been announced as a candidate.",
+          text: "No party has officially announced a candidate yet. Each party selects its own candidate after the by-election is notified. MTC N. Thanika, TVK's Chennai North West District Secretary, is one of the local TVK leaders known for ground-level work in the area, but he has not been announced as a candidate.",
         },
       },
       {
         '@type': 'Question',
-        name: 'Who is MTC N. Thaniga?',
+        name: 'Who is MTC N. Thanika?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'MTC N. Thaniga is the Chennai North West District Secretary of TVK. Born in Egmore, Chennai in 1983, he worked as an electrician, carpenter and painter before becoming an MTC bus driver. He has been with the Vijay Rasigar Mandram since 1998 and is known as a Makkal Sevagar for his community work.',
+          text: 'MTC N. Thanika is the Chennai North West District Secretary of TVK. Born in Egmore, Chennai in 1983, he worked as an electrician, carpenter and painter before becoming an MTC bus driver. He has been with the Vijay Rasigar Mandram since 1998 and is known as a Makkal Sevagar for his community work.',
         },
       },
     ],
@@ -121,7 +120,7 @@ export default function KolathurConstituencyPage() {
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'MTC N. Thaniga',
+    name: 'MTC N. Thanika',
     alternateName: 'MTC N. தணிகா',
     birthDate: '1983-05-28',
     birthPlace: {
@@ -138,7 +137,7 @@ export default function KolathurConstituencyPage() {
       name: 'Kolathur Constituency, Chennai, Tamil Nadu, India',
     },
     description:
-      'MTC N. Thaniga (MTC N. தணிகா) is the Chennai North West District Secretary of TVK, serving the Kolathur Constituency and Chennai grassroots community.',
+      'MTC N. Thanika (MTC N. தணிகா) is the Chennai North West District Secretary of TVK, serving the Kolathur Constituency and Chennai grassroots community.',
     url: siteConfig.domain,
   };
 
@@ -306,7 +305,7 @@ export default function KolathurConstituencyPage() {
           </p>
           <div className="p-4 rounded-xl bg-turmeric/10 border-l-4 border-turmeric text-sm sm:text-base text-teak/90 dark:text-cream/90 font-bodyTa leading-relaxed">
             <p>
-              One of the local TVK leaders with long ground-level experience in this part of Chennai is <strong>MTC N. Thaniga</strong>, the party&apos;s Chennai North West District Secretary. He is a former Chennai MTC bus driver, has been with Vijay&apos;s movement since 1998, and is known for on-the-ground work on drainage and water issues and for community schemes such as Vilayilla Unavagam and Muttai Pal Thittam. He has not been announced as a candidate. This page will be updated if the party names one.
+              One of the local TVK leaders with long ground-level experience in this part of Chennai is <strong>MTC N. Thanika</strong>, the party&apos;s Chennai North West District Secretary. He is a former Chennai MTC bus driver, has been with Vijay&apos;s movement since 1998, and is known for on-the-ground work on drainage and water issues and for community schemes such as Vilayilla Unavagam and Muttai Pal Thittam. He has not been announced as a candidate. This page will be updated if the party names one.
             </p>
           </div>
         </section>
@@ -324,7 +323,7 @@ export default function KolathurConstituencyPage() {
               href="/#contact"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terracotta text-cream font-mono text-xs font-bold shadow hover:bg-terracotta-dark transition-all"
             >
-              <span>Submit a Problem / Grievance to MTC N. Thaniga&apos;s Desk</span>
+              <span>Submit a Problem / Grievance to MTC N. Thanika&apos;s Desk</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -365,11 +364,11 @@ export default function KolathurConstituencyPage() {
               },
               {
                 q: 'Who is the next MLA candidate for Kolathur constituency?',
-                a: "No party has officially announced a candidate yet. Each party selects its own candidate after the by-election is notified. MTC N. Thaniga, TVK's Chennai North West District Secretary, is one of the local TVK leaders known for ground-level work in the area, but he has not been announced as a candidate.",
+                a: "No party has officially announced a candidate yet. Each party selects its own candidate after the by-election is notified. MTC N. Thanika, TVK's Chennai North West District Secretary, is one of the local TVK leaders known for ground-level work in the area, but he has not been announced as a candidate.",
               },
               {
-                q: 'Who is MTC N. Thaniga?',
-                a: 'MTC N. Thaniga is the Chennai North West District Secretary of TVK. Born in Egmore, Chennai in 1983, he worked as an electrician, carpenter and painter before becoming an MTC bus driver. He has been with the Vijay Rasigar Mandram since 1998 and is known as a Makkal Sevagar for his community work.',
+                q: 'Who is MTC N. Thanika?',
+                a: 'MTC N. Thanika is the Chennai North West District Secretary of TVK. Born in Egmore, Chennai in 1983, he worked as an electrician, carpenter and painter before becoming an MTC bus driver. He has been with the Vijay Rasigar Mandram since 1998 and is known as a Makkal Sevagar for his community work.',
               },
               {
                 q: 'How many voters are there in Kolathur?',
@@ -407,7 +406,7 @@ export default function KolathurConstituencyPage() {
             <li>
               <Link href="/#stop-1-egmore" className="hover:underline flex items-center gap-1.5 p-2 rounded-lg bg-turmeric/10">
                 <ArrowRight className="w-3.5 h-3.5" />
-                <span>MTC N. Thaniga: Profile and Journey (1983–2026)</span>
+                <span>MTC N. Thanika: Profile and Journey (1983–2026)</span>
               </Link>
             </li>
             <li>
