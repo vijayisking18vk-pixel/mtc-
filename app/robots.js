@@ -6,7 +6,7 @@ export default function robots() {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/assets/private/'],
+        disallow: ['/api/'],
       },
     ],
     sitemap: `${siteConfig.domain}/sitemap.xml`,

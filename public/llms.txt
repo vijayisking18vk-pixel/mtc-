@@ -1,0 +1,21 @@
+# MTC N. Thanika (MTC N. தணிகா)
+
+> Official bilingual (Tamil & English) website of MTC N. Thanika, Chennai North West District Secretary of Tamilaga Vettri Kazhagam (TVK), serving Kolathur Constituency, Chennai, Tamil Nadu.
+
+## Pages
+- [Home — Profile, Journey & Grievance Desk](https://mtcthanika.com/): Scroll-driven biography (Stops 1–9), The Victory Path with Thalapathy Vijay, Ground Archives, and Kolathur Public Grievance Form.
+- [Kolathur Assembly Constituency Guide](https://mtcthanika.com/kolathur-constituency): 2026 Assembly election result (V.S. Babu 82,997; M.K. Stalin 74,202), by-election status following V.S. Babu's passing on 19 November 2026, local leadership overview, and FAQs.
+- [Know Kolathur — Local Civic Directory](https://mtcthanika.com/know-kolathur): Practical facts on Kolathur, Chennai (Pincode 600099, GCC Zone VI Ward 64, RTO TN 05, Government Periyar Hospital, West Mada Street ornamental fish market, schools, colleges, and emergency helplines).
+
+## Key Verified Facts
+- **Full Name**: MTC N. Thanika (MTC N. தணிகா)
+- **Role**: Chennai North West District Secretary, Tamilaga Vettri Kazhagam (TVK); Makkal Sevagar
+- **Born**: 28 May 1983 in Egmore, Chennai (Parents: V. Natarajan & N. Kupammal)
+- **Background**: Worked as electrician, carpenter, and painter before serving 16 years as an MTC city bus driver (Perambur Depot, Route 46).
+- **Movement History**: Joined Thalapathy Vijay's Rasigar Mandram in 1998; served 17 years as Mandram Thunai Thalaivar and 2020 Pagudhi Thalaivar before becoming TVK District Secretary.
+- **Civic & Welfare Initiatives**: Vilayilla Unavagam (free meals), Muttai Pal Thittam (egg & milk nutrition), Thalapathy Padippagam (student study centre), Vardah & Michaung cyclone flood relief, and Kolathur drainage/water issue resolution.
+
+## Sitemap & Crawling
+- [XML Sitemap](https://mtcthanika.com/sitemap.xml)
+- [Robots Policy](https://mtcthanika.com/robots.txt)
+- [LLM Context File](https://mtcthanika.com/llms.txt)
